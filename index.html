@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أجنحة سبأ | حجز رحلات اليمن وتركيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#top" class="brand">
+        <div>
+          <strong data-i18n="brandName">أجنحة سبأ</strong>
+          <small data-i18n="brandSub">تركيا ⇄ اليمن</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#flights" data-i18n="navFlights">الرحلات</a>
+        <a href="#heritage" data-i18n="navHeritage">تراث وثقافة اليمن</a>
+        <a href="#my-bookings" data-i18n="navBookings">حجوزاتي</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button">TR / AR</button>
+        <button id="authBtn" class="btn btn-primary" type="button" data-i18n="loginBtn">تسجيل الدخول</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div id="homeSections">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="guide-welcome">
+            <button
+              id="guideCharacterButton"
+              class="guide-character"
+              type="button"
+              aria-label="إظهار أو إخفاء رسالة المرشد"
+              aria-expanded="true"
+              aria-controls="guideMessage"
+            >
+              <img
+                src="saba-yemeni-guide-transparent.png"
+                alt=""
+                decoding="async"
+              />
+            </button>
+            <div id="guideMessage" class="guide-message" role="status">
+              <button
+                id="guideMessageClose"
+                class="guide-message-close"
+                type="button"
+                aria-label="إغلاق الرسالة"
+                title="إغلاق الرسالة"
+              >×</button>
+              <span class="guide-message-mark" aria-hidden="true">✦</span>
+              <p data-i18n="guideWelcome">مرحباً بك في أجنحة سبأ!</p>
+            </div>
+          </div>
+          <span class="tag" data-i18n="heroTag">رحلات مباشرة ومجدولة • تركيا ↔ اليمن</span>
+          <h1 data-i18n="heroTitle">سافر بين إسطنبول وأنقرة وصنعاء وعدن بتجربة رقمية متكاملة</h1>
+          <p data-i18n="heroDesc">
+            منصة حجز تذاكر طيران ذكية مخصصة لمسارات اليمن وتركيا، مع استعراض تفاعلي للمقصورة واختيار حي للمقاعد وتجربة حجز سلسة.
+          </p>
+          <div class="hero-cta">
+            <a href="#flights" class="btn btn-primary" data-i18n="exploreFlights">استعرض الرحلات</a>
+            <span id="dbStatus" class="db-pill">وضع محلي (LocalStorage)</span>
+          </div>
+        </div>
+
+        <div class="globe-card">
+          <div id="globeCanvas" class="globe-canvas" aria-label="مشهد ثلاثي الأبعاد لمسار الطيران بين تركيا واليمن"></div>
+          <div class="globe-caption">
+            <strong data-i18n="globeTitle">مسار الطيران ثلاثي الأبعاد</strong>
+            <span data-i18n="globeSub">تركيا (39°N) ➔ اليمن (15°N) • اسحب للتدوير</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="searchSection" class="search-section">
+      <div class="container">
+        <form id="searchForm" class="search-box">
+          <div class="field">
+            <label for="originCountrySelect" data-i18n="fromCountryLabel">دولة المغادرة</label>
+            <select id="originCountrySelect" required>
+              <option value="" data-i18n="selectCountry">اختر الدولة</option>
+              <option value="YE" data-i18n="countryYemen">اليمن</option>
+              <option value="TR" data-i18n="countryTurkey">تركيا</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="originSelect" data-i18n="fromLabel">مدينة المغادرة</label>
+            <select id="originSelect" required disabled>
+              <option value="" data-i18n="selectCountryFirst">اختر الدولة أولاً</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="destCountrySelect" data-i18n="toCountryLabel">دولة الوصول</label>
+            <select id="destCountrySelect" required>
+              <option value="" data-i18n="selectCountry">اختر الدولة</option>
+              <option value="YE" data-i18n="countryYemen">اليمن</option>
+              <option value="TR" data-i18n="countryTurkey">تركيا</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="destSelect" data-i18n="toLabel">مدينة الوصول</label>
+            <select id="destSelect" required disabled>
+              <option value="" data-i18n="selectCountryFirst">اختر الدولة أولاً</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dateInput" data-i18n="dateLabel">تاريخ السفر</label>
+            <input id="dateInput" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="cabinSelect" data-i18n="cabinLabel">الدرجة</label>
+            <select id="cabinSelect">
+              <option value="Economy" data-i18n="cabinEco">السياحية</option>
+              <option value="Business" data-i18n="cabinBus">رجال الأعمال</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary search-submit" data-i18n="searchBtn">بحث عن رحلة</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="flights" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="flightsHeading">الرحلات المتاحة</h2>
+          <p data-i18n="flightsSub">اختر رحلة لفتح خريطة المقاعد التفاعلية وتأكيد الحجز</p>
+        </div>
+        <div id="flightsList" class="flights-grid"></div>
+      </div>
+    </section>
+
+    <section id="heritage" class="section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="heritageHeading">اليمن: تاريخ وحضارة وطبيعة</h2>
+          <p data-i18n="heritageSub">بطاقات تفاعلية ثلاثية الأبعاد (3D Tilt) تبرز أبرز المعالم اليمنية</p>
+        </div>
+        <div id="heritageGrid" class="heritage-grid"></div>
+      </div>
+    </section>
+
+    <section id="my-bookings" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="bookingsHeading">حجوزاتي وتذاكري</h2>
+          <p data-i18n="bookingsSub">الحجوزات المحفوظة مع إمكانية الإلغاء وتحرير المقعد فوراً</p>
+        </div>
+        <div id="bookingsList" class="bookings-grid"></div>
+      </div>
+    </section>
+    </div>
+
+    <section id="cityDetails" class="section city-details hidden" aria-live="polite">
+      <div class="container">
+        <button id="backToHome" class="btn btn-ghost city-back" type="button" data-i18n="backHome">العودة للرئيسية</button>
+        <article class="city-detail-card">
+          <figure class="city-detail-visual">
+            <img id="cityDetailImage" src="" alt="" />
+            <figcaption id="cityDetailCredit" class="city-detail-credit"></figcaption>
+          </figure>
+          <div class="city-detail-copy">
+            <h1 id="cityDetailTitle"></h1>
+            <p id="cityDetailDescription"></p>
+            <button id="bookCityBtn" class="btn btn-primary" type="button" data-i18n="bookCity">احجز رحلة إلى هذه المدينة</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة حجز المقعد -->
+  <div id="bookingModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalFlightTitle">تفاصيل الرحلة والمقاعد</h3>
+        <button id="closeBookingModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="modalFlightMeta" class="modal-meta"></div>
+
+      <div class="seat-legend">
+        <span><i class="dot free"></i> <span data-i18n="seatFree">متاح</span></span>
+        <span><i class="dot taken"></i> <span data-i18n="seatTaken">محجوز</span></span>
+        <span><i class="dot selected"></i> <span data-i18n="seatSelected">اختيارك</span></span>
+      </div>
+
+      <div class="aircraft-cabin">
+        <div class="aircraft-wing aircraft-wing-left" aria-hidden="true"></div>
+        <div class="aircraft-wing aircraft-wing-right" aria-hidden="true"></div>
+        <div class="aircraft-nose" aria-hidden="true">
+          <span class="cockpit-window"></span>
+        </div>
+        <div class="aircraft-fuselage">
+          <div class="cabin-column-headings" aria-hidden="true">
+            <span class="seat-row-number"></span>
+            <span>A</span><span>B</span><span>C</span>
+            <span class="cabin-aisle-label" data-i18n="seatAisle">ممر</span>
+            <span>D</span><span>E</span><span>F</span>
+            <span class="seat-row-number"></span>
+          </div>
+          <div id="seatMap" class="seat-map" aria-label="مخطط مقاعد الطائرة"></div>
+        </div>
+      </div>
+
+      <form id="confirmBookingForm" class="booking-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="passengerName" data-i18n="passengerNameLabel">اسم المسافر</label>
+            <input id="passengerName" type="text" required placeholder="مثال: سلمان أحمد" />
+          </div>
+          <div class="field">
+            <label for="passengerPassport" data-i18n="passportLabel">رقم الجواز / الهوية</label>
+            <input id="passengerPassport" type="text" required placeholder="مثال: Y1234567" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <strong id="selectedSeatSummary" data-i18n="noSeatSelected">لم يتم اختيار مقعد بعد</strong>
+          <button type="submit" class="btn btn-primary" data-i18n="confirmBookingBtn">تأكيد الحجز</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول / إنشاء حساب -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card small-card">
+      <div class="modal-head">
+        <h3 data-i18n="authTitle">حساب المسافر</h3>
+        <button id="closeAuthModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="خيارات الحساب">
+        <button id="authLoginTab" class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="authForm" data-i18n="authLoginTab">تسجيل الدخول</button>
+        <button id="authSignupTab" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="authForm" data-i18n="authSignupTab">إنشاء حساب جديد</button>
+      </div>
+      <form id="authForm" class="booking-form" role="tabpanel" aria-labelledby="authLoginTab" tabindex="0">
+        <div id="authMessage" class="auth-message hidden" role="status" aria-live="polite"></div>
+        <div id="authFullNameField" class="field hidden">
+          <label for="authFullName" data-i18n="authFullName">الاسم الكامل</label>
+          <input id="authFullName" name="fullName" type="text" autocomplete="name" maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="authEmail" data-i18n="emailLabel">البريد الإلكتروني</label>
+          <input id="authEmail" name="email" type="email" required autocomplete="email" placeholder="student@example.com" />
+        </div>
+        <div class="field">
+          <label for="authPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <input id="authPassword" name="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div class="auth-actions">
+          <button id="authSubmit" type="submit" class="btn btn-primary" data-i18n="authSubmit">تسجيل الدخول</button>
+        </div>
+        <div class="auth-divider"><span data-i18n="authOr">أو</span></div>
+        <button id="googleAuthBtn" class="btn btn-google" type="button">
+          <svg aria-hidden="true" viewBox="0 0 48 48" focusable="false">
+            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-2 4.6-4.2 6.1l6.8 5.3c4-3.7 6-9.1 6-15.1z" />
+            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.8-5.3c-1.9 1.3-4.1 2.1-6.7 2.1-5.1 0-9.4-3.4-11-8.1l-7 5.4C9.4 39.6 16.2 44 24 44z" />
+            <path fill="#FBBC05" d="M13 27.8a12 12 0 0 1 0-7.6l-7-5.4a20 20 0 0 0 0 18.4l7-5.4z" />
+            <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.2 29.5 4 24 4 16.2 4 9.4 8.4 6 14.8l7 5.4c1.6-4.7 5.9-8.1 11-8.1z" />
+          </svg>
+          <span data-i18n="authGoogle">المتابعة باستخدام Google</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
