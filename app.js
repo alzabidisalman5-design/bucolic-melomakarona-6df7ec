@@ -837,7 +837,7 @@ const I18N = {
     logoutBtn: "تسجيل الخروج",
     heroTag: "رحلات مباشرة ومجدولة • تركيا ↔ اليمن",
     heroTitle: "سافر بين تركيا واليمن",
-    heroDesc: "رحلات مجدولة، اختيار تفاعلي للمقاعد، وتذكرة PDF فورية.",
+    heroDesc: "معنا تجدون خدمة أسرع وأسهل، وأرخص الأسعار وأرقى الخدمات.",
     exploreFlights: "استعرض الرحلات",
     guideWelcome: "مرحباً بك في أجنحة سبأ!",
     guideToggle: "إظهار أو إخفاء رسالة المرشد",
@@ -858,6 +858,13 @@ const I18N = {
     aboutVision: "نقدم تجربة حجز سلسة وواضحة تتيح للمسافرين اختيار المسارات والمقاعد داخل مقصورة الطائرة بسهولة، بواجهة عصرية تناسب المسافر العربي والتركي.",
     aboutRoutesTitle: "مساراتنا",
     aboutRoutes: "ربط مباشر ومخطط بين تركيا واليمن، يشمل إسطنبول، أنقرة، طرابزون، أنطاليا وإزمير، وصنعاء، عدن، سيئون، تعز والمكلا.",
+    featurePill: "مزايانا",
+    featureModalTitle: "مزايانا",
+    destinationPrompt: "من أجل الاستعراض حدد نقطة الوصول",
+    featureService: "خدمة أسرع وأسهل، وأسعار أقل وجودة أعلى.",
+    featurePdf: "دعم تحميل التذكرة PDF فوراً.",
+    featureDestinations: "اختيار وجهة ينقل المستخدم تلقائياً إلى نظرة عامة على المدن ومعالمها مع الصور.",
+    cityBackLabel: "← رجوع",
     featureRoutesTitle: "مسارات مخصصة",
     featureRoutes: "خيارات مصممة خصيصاً للربط الجوي بين مدن اليمن وتركيا.",
     featureSeatsTitle: "مقصورة تفاعلية",
@@ -876,6 +883,22 @@ const I18N = {
     cityGalleryImageAlt: "صورة {city}، {current} من {total}",
     globeTitle: "مسار الطيران بين تركيا واليمن",
     globeSub: "مسار جوي تقريبي بين تركيا واليمن",
+    routeRadarKicker: "رادار مسارات الطيران",
+    routeActiveLabel: "المسار النشط",
+    routeDurationLabel: "المدة التقديرية",
+    routeLayoverLabel: "التوقف",
+    routeIstanbulSana: "إسطنبول ⇄ صنعاء",
+    routeIstanbulAden: "إسطنبول ⇄ عدن",
+    routeAntalyaSana: "أنطاليا ⇄ صنعاء",
+    routeAnkaraSana: "أنقرة ⇄ صنعاء",
+    routeDurationIstanbulSana: "7 س 15 د",
+    routeDurationIstanbulAden: "6 س 40 د",
+    routeDurationAntalyaSana: "7 س 50 د",
+    routeDurationAnkaraSana: "8 س 05 د",
+    routeLayoverIstanbulSana: "توقف واحد • دبي",
+    routeLayoverIstanbulAden: "توقف واحد • الدوحة",
+    routeLayoverAntalyaSana: "توقف واحد • دبي",
+    routeLayoverAnkaraSana: "توقف واحد • إسطنبول",
     fromCountryLabel: "دولة المغادرة",
     fromLabel: "مدينة المغادرة",
     toCountryLabel: "دولة الوصول",
@@ -905,6 +928,7 @@ const I18N = {
     cityADB: "إزمير (ADB)",
     noMatchingFlights: "لا توجد رحلات مجدولة مطابقة للمسار المحدد حالياً.",
     routeSelectionError: "يرجى اختيار دولة ومدينة صحيحتين للمغادرة والوصول.",
+    citySelectionRequired: "يرجى اختيار مدينتي المغادرة والوصول أولاً.",
     flightsHeading: "الرحلات المتاحة",
     flightsSub: "اختر رحلة لفتح خريطة المقاعد التفاعلية وتأكيد الحجز",
     heritageHeading: "اليمن: تاريخ وحضارة وطبيعة",
@@ -1070,9 +1094,9 @@ const I18N = {
     assistantFallback: "Listelenen uçuşlar, aktarma noktaları, Türk havalimanı şehirleri, rezervasyon ve koltuk seçimi, PDF bilet ve destek iletişimi hakkında yardımcı olabilirim. Önerilerden birini deneyin.",
     loginBtn: "Giriş Yap",
     logoutBtn: "Çıkış Yap",
-    heroTag: "Planlı Uçuşlar • Türkiye ↔ Yemen",
+    heroTag: "Planlı Uçuşlar • Türkiye ⇄ Yemen",
     heroTitle: "Türkiye ile Yemen arasında seyahat edin",
-    heroDesc: "Planlı uçuşlar, interaktif koltuk seçimi ve anında PDF bilet.",
+    heroDesc: "Sizlerle daha hızlı ve kolay hizmet, en uygun fiyatlar ve en seçkin ayrıcalıkları bulacaksınız.",
     exploreFlights: "Uçuşları Gör",
     guideWelcome: "Saba Wings'e hoş geldiniz!",
     guideToggle: "Rehber mesajını göster veya gizle",
@@ -1093,6 +1117,13 @@ const I18N = {
     aboutVision: "Yolcuların güzergahları ve uçak kabinindeki koltukları kolayca seçebileceği, modern, sade ve Arapça-Türkçe kullanıcılara uygun bir rezervasyon deneyimi sunuyoruz.",
     aboutRoutesTitle: "Uçuş Rotalarımız",
     aboutRoutes: "Türkiye ile Yemen arasında planlı bağlantılar: İstanbul, Ankara, Trabzon, Antalya ve İzmir ile Sana, Aden, Seyun, Taiz ve Al Mukalla.",
+    featurePill: "Özelliklerimiz",
+    featureModalTitle: "Özelliklerimiz",
+    destinationPrompt: "İncelemek için varış noktasını seçin",
+    featureService: "Daha hızlı ve kolay hizmet, daha uygun fiyatlar ve daha yüksek kalite.",
+    featurePdf: "Anında PDF bilet indirme desteği.",
+    featureDestinations: "Bir destinasyon seçmek, kullanıcıyı fotoğraflı şehirler ve önemli noktalar genel bakışına otomatik olarak götürür.",
+    cityBackLabel: "← Geri",
     featureRoutesTitle: "Özel Rotalar",
     featureRoutes: "Yemen ve Türkiye şehirleri arasında hava bağlantısına özel seçenekler.",
     featureSeatsTitle: "Etkileşimli Kabin",
@@ -1111,10 +1142,26 @@ const I18N = {
     cityGalleryImageAlt: "{city} fotoğrafı, {total} içinde {current}.",
     globeTitle: "Türkiye–Yemen uçuş rotası",
     globeSub: "Türkiye ile Yemen arasında örnek uçuş rotası",
-    fromCountryLabel: "Kalkış ülkesi",
-    fromLabel: "Kalkış şehri",
-    toCountryLabel: "Varış ülkesi",
-    toLabel: "Varış şehri",
+    routeRadarKicker: "AIRLINE ROUTE RADAR",
+    routeActiveLabel: "AKTİF ROTA",
+    routeDurationLabel: "TAHMİNİ SÜRE",
+    routeLayoverLabel: "AKTARMALAR",
+    routeIstanbulSana: "İstanbul ⇄ Sana'a",
+    routeIstanbulAden: "İstanbul ⇄ Aden",
+    routeAntalyaSana: "Antalya ⇄ Sana'a",
+    routeAnkaraSana: "Ankara ⇄ Sana'a",
+    routeDurationIstanbulSana: "7 sa 15 dk",
+    routeDurationIstanbulAden: "6 sa 40 dk",
+    routeDurationAntalyaSana: "7 sa 50 dk",
+    routeDurationAnkaraSana: "8 sa 05 dk",
+    routeLayoverIstanbulSana: "1 aktarma • Dubai",
+    routeLayoverIstanbulAden: "1 aktarma • Doha",
+    routeLayoverAntalyaSana: "1 aktarma • Dubai",
+    routeLayoverAnkaraSana: "1 aktarma • İstanbul",
+    fromCountryLabel: "Nereden",
+    fromLabel: "Kalkış Şehri",
+    toCountryLabel: "Nereye",
+    toLabel: "Varış Şehri",
     selectCountry: "Ülke seçin",
     selectCountryFirst: "Önce ülke seçin",
     selectCity: "Şehir seçin",
@@ -1140,11 +1187,12 @@ const I18N = {
     cityADB: "İzmir (ADB)",
     noMatchingFlights: "Seçilen rota için şu anda planlanmış uçuş bulunmuyor.",
     routeSelectionError: "Lütfen kalkış ve varış için geçerli ülke ve şehirleri seçin.",
+    citySelectionRequired: "Lütfen önce kalkış ve varış şehirlerini seçin.",
     flightsHeading: "Uygun Uçuşlar",
     flightsSub: "İnteraktif koltuk haritasını açmak ve rezervasyon yapmak için uçuş seçin",
-    heritageHeading: "Yemen: Tarih, Kültür ve Doğa",
+    heritageHeading: "Tarih, Kültür ve Doğa",
     heritageSub: "Öne çıkan Yemen mekanlarını sunan 3D eğimli kartlar",
-    turkeyHeritageHeading: "Türkiye: Tarih, Kültür ve Şehirler",
+    turkeyHeritageHeading: "Türkiye: Tarih, Kültür ve Doğa",
     turkeyHeritageSub: "Türkiye'nin şehirlerini, tarihî yapılarını ve farklı doğal güzelliklerini keşfedin",
     backHome: "Ana Sayfaya Dön",
     bookCity: "Bu şehre uçuş ayırt",
@@ -1307,7 +1355,7 @@ const I18N = {
     logoutBtn: "Sign out",
     heroTag: "Scheduled Flights • Türkiye ↔ Yemen",
     heroTitle: "Travel between Türkiye and Yemen",
-    heroDesc: "Scheduled flights, interactive seat selection, and instant PDF tickets.",
+    heroDesc: "With us, you will find faster and easier service, the best prices, and the finest experience.",
     exploreFlights: "Explore Flights",
     guideWelcome: "Welcome to Saba Wings!",
     guideToggle: "Show or hide the guide message",
@@ -1327,6 +1375,13 @@ const I18N = {
     aboutVision: "We offer a smooth, clear booking experience where travelers can easily choose routes and seats in the aircraft cabin through a modern interface for Arabic- and Turkish-speaking passengers.",
     aboutRoutesTitle: "Our Routes",
     aboutRoutes: "Scheduled connections between Türkiye and Yemen, including Istanbul, Ankara, Trabzon, Antalya, and Izmir, as well as Sana'a, Aden, Seiyun, Taiz, and Al Mukalla.",
+    featurePill: "Our Features",
+    featureModalTitle: "Our Features",
+    destinationPrompt: "Select a destination to browse",
+    featureService: "Faster, easier service, lower prices, and higher quality.",
+    featurePdf: "Instant PDF ticket download support.",
+    featureDestinations: "Selecting a destination automatically takes the user to an overview of cities and landmarks with photos.",
+    cityBackLabel: "← Back",
     featureRoutesTitle: "Dedicated Routes",
     featureRoutes: "Flight options tailored to connect cities across Yemen and Türkiye.",
     featureSeatsTitle: "Interactive Cabin",
@@ -1345,6 +1400,22 @@ const I18N = {
     cityGalleryImageAlt: "{city} photo, {current} of {total}",
     globeTitle: "Türkiye–Yemen flight route",
     globeSub: "Illustrative flight route between Türkiye and Yemen",
+    routeRadarKicker: "AIRLINE ROUTE RADAR",
+    routeActiveLabel: "ACTIVE ROUTE",
+    routeDurationLabel: "EST. DURATION",
+    routeLayoverLabel: "LAYOVER",
+    routeIstanbulSana: "Istanbul ⇄ Sana'a",
+    routeIstanbulAden: "Istanbul ⇄ Aden",
+    routeAntalyaSana: "Antalya ⇄ Sana'a",
+    routeAnkaraSana: "Ankara ⇄ Sana'a",
+    routeDurationIstanbulSana: "7h 15m",
+    routeDurationIstanbulAden: "6h 40m",
+    routeDurationAntalyaSana: "7h 50m",
+    routeDurationAnkaraSana: "8h 05m",
+    routeLayoverIstanbulSana: "1 stop • Dubai",
+    routeLayoverIstanbulAden: "1 stop • Doha",
+    routeLayoverAntalyaSana: "1 stop • Dubai",
+    routeLayoverAnkaraSana: "1 stop • Istanbul",
     fromCountryLabel: "Departure Country",
     fromLabel: "Departure City",
     toCountryLabel: "Arrival Country",
@@ -1374,6 +1445,7 @@ const I18N = {
     cityADB: "Izmir (ADB)",
     noMatchingFlights: "There are currently no scheduled flights for the selected route.",
     routeSelectionError: "Please select valid departure and arrival countries and cities.",
+    citySelectionRequired: "Please select your departure and arrival cities first.",
     flightsHeading: "Available Flights",
     flightsSub: "Choose a flight to open the interactive seat map and continue booking",
     heritageHeading: "Yemen: History, Culture, and Nature",
@@ -1463,7 +1535,7 @@ const AI_CONFIG = {
   model: "gemini-2.5-flash"
 };
 const savedLanguage = localStorage.getItem("saba_language");
-let currentLang = SUPPORTED_LANGUAGES.includes(savedLanguage) ? savedLanguage : "ar";
+let currentLang = SUPPORTED_LANGUAGES.includes(savedLanguage) ? savedLanguage : "tr";
 let currentUser = null;
 let bookings = JSON.parse(localStorage.getItem("saba_bookings") || "[]");
 let activeFlight = null;
@@ -1477,10 +1549,113 @@ let authMessageKey = null;
 let authMessageType = "error";
 
 const DATE_LOCALES = {
-  ar: "ar-EG",
+  ar: "ar",
   tr: "tr-TR",
   en: "en-US"
 };
+let dateCalendarMonth = null;
+
+function parseDateValue(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
+  if (!match) return null;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  if (
+    date.getFullYear() !== Number(match[1]) ||
+    date.getMonth() !== Number(match[2]) - 1 ||
+    date.getDate() !== Number(match[3])
+  ) {
+    return null;
+  }
+  return date;
+}
+
+function dateValueFromParts(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function updateLocalizedDateDisplay() {
+  const dateInput = document.getElementById("dateInput");
+  const display = document.getElementById("dateInputDisplay");
+  if (!dateInput || !display) return;
+  const value = dateInput.value;
+  display.textContent = value ? formatDate(value) : "";
+  display.dataset.value = value;
+}
+
+function renderDateCalendar() {
+  const dateInput = document.getElementById("dateInput");
+  const calendar = document.getElementById("dateCalendar");
+  const title = document.getElementById("dateCalendarTitle");
+  const weekdays = document.getElementById("dateCalendarWeekdays");
+  const grid = document.getElementById("dateCalendarGrid");
+  if (!dateInput || !calendar || !title || !weekdays || !grid) return;
+
+  const selectedDate = parseDateValue(dateInput.value);
+  if (!dateCalendarMonth) {
+    dateCalendarMonth = selectedDate
+      ? new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1)
+      : new Date();
+  }
+  const locale = DATE_LOCALES[currentLang];
+  title.textContent = dateCalendarMonth.toLocaleDateString(locale, {
+    month: "long",
+    year: "numeric"
+  });
+
+  const weekStart = currentLang === "tr" ? 1 : currentLang === "ar" ? 6 : 0;
+  const weekdayLabels = [];
+  for (let index = 0; index < 7; index += 1) {
+    const date = new Date(2024, 0, 7 + index);
+    weekdayLabels.push(
+      date.toLocaleDateString(locale, { weekday: "short" })
+    );
+  }
+  weekdays.innerHTML = Array.from({ length: 7 }, (_, index) =>
+    `<span>${weekdayLabels[(weekStart + index) % 7]}</span>`
+  ).join("");
+
+  const year = dateCalendarMonth.getFullYear();
+  const month = dateCalendarMonth.getMonth();
+  const firstDay = new Date(year, month, 1).getDay();
+  const gridStart = (firstDay - weekStart + 7) % 7;
+  const gridDate = new Date(year, month, 1 - gridStart);
+  const selectedValue = selectedDate ? dateValueFromParts(selectedDate) : "";
+  const cells = [];
+  for (let index = 0; index < 42; index += 1) {
+    const value = dateValueFromParts(gridDate);
+    const isOutside = gridDate.getMonth() !== month;
+    const isSelected = value === selectedValue;
+    cells.push(
+      `<button type="button" data-date="${value}" class="${isOutside ? "is-outside" : ""} ${isSelected ? "is-selected" : ""}" aria-label="${gridDate.toLocaleDateString(locale, { dateStyle: "long" })}">${gridDate.toLocaleDateString(locale, { day: "numeric" })}</button>`
+    );
+    gridDate.setDate(gridDate.getDate() + 1);
+  }
+  grid.innerHTML = cells.join("");
+}
+
+function setLocalizedDateValue(value) {
+  const dateInput = document.getElementById("dateInput");
+  if (!parseDateValue(value)) return;
+  dateInput.value = value;
+  dateCalendarMonth = null;
+  updateLocalizedDateDisplay();
+  renderDateCalendar();
+  dateInput.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+function toggleDateCalendar(forceOpen) {
+  const calendar = document.getElementById("dateCalendar");
+  const display = document.getElementById("dateInputDisplay");
+  const shouldOpen = typeof forceOpen === "boolean"
+    ? forceOpen
+    : calendar.classList.contains("hidden");
+  calendar.classList.toggle("hidden", !shouldOpen);
+  display.setAttribute("aria-expanded", String(shouldOpen));
+  if (shouldOpen) renderDateCalendar();
+}
 
 function formatDate(value) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
@@ -1496,15 +1671,51 @@ function formatDate(value) {
     return I18N[currentLang].dateInvalid;
   }
 
-  return new Intl.DateTimeFormat(DATE_LOCALES[currentLang], {
+  return date.toLocaleDateString(DATE_LOCALES[currentLang], {
     day: "numeric",
     month: "long",
     weekday: "long",
     year: "numeric",
     calendar: "gregory",
     timeZone: "UTC"
-  }).format(date);
+  });
 }
+
+document.getElementById("dateInputDisplay").addEventListener("click", () => {
+  toggleDateCalendar();
+});
+
+document.getElementById("dateCalendarPrev").addEventListener("click", () => {
+  if (!dateCalendarMonth) dateCalendarMonth = new Date();
+  dateCalendarMonth = new Date(
+    dateCalendarMonth.getFullYear(),
+    dateCalendarMonth.getMonth() - 1,
+    1
+  );
+  renderDateCalendar();
+});
+
+document.getElementById("dateCalendarNext").addEventListener("click", () => {
+  if (!dateCalendarMonth) dateCalendarMonth = new Date();
+  dateCalendarMonth = new Date(
+    dateCalendarMonth.getFullYear(),
+    dateCalendarMonth.getMonth() + 1,
+    1
+  );
+  renderDateCalendar();
+});
+
+document.getElementById("dateCalendarGrid").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-date]");
+  if (!button) return;
+  setLocalizedDateValue(button.dataset.date);
+  toggleDateCalendar(false);
+});
+
+document.addEventListener("click", (event) => {
+  const picker = event.target.closest(".localized-date-picker");
+  if (!picker) toggleDateCalendar(false);
+});
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
@@ -1698,11 +1909,9 @@ function updateCityOptions(countrySelectId, citySelectId, preferredCode = "") {
   const country = document.getElementById(countrySelectId).value;
   const citySelect = document.getElementById(citySelectId);
   const cityCodes = COUNTRY_CITY_CODES[country] || [];
-  const placeholderKey = cityCodes.length ? "selectCity" : "selectCountryFirst";
-
-  citySelect.disabled = cityCodes.length === 0;
+  citySelect.disabled = false;
   citySelect.innerHTML = `
-    <option value="">${I18N[currentLang][placeholderKey]}</option>
+    <option value="">${I18N[currentLang].selectCity}</option>
     ${cityCodes.map((code) => `<option value="${code}">${getCityLabel(code)}</option>`).join("")}
   `;
   if (cityCodes.includes(preferredCode)) citySelect.value = preferredCode;
@@ -1935,7 +2144,7 @@ async function getSabaAssistantReply(question) {
     userName
   };
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 20000);
 
   try {
     const response = await fetch(AI_CONFIG.endpoint, {
@@ -1948,14 +2157,21 @@ async function getSabaAssistantReply(question) {
     });
     if (!response.ok) {
       const errorText = await response.text();
+      let errorMessage = errorText;
+      try {
+        const errorPayload = JSON.parse(errorText);
+        errorMessage = errorPayload.error || errorPayload.message || errorText;
+      } catch {
+        errorMessage = errorText || "API error";
+      }
       console.error(
         "Saba AI API error:",
         "status",
         response.status,
         "message",
-        errorText
+        errorMessage
       );
-      throw new Error(String(response.status));
+      throw new Error(`${response.status}: ${errorMessage}`);
     }
 
     const payload = await response.json();
@@ -1972,7 +2188,6 @@ async function getSabaAssistantReply(question) {
   } catch (error) {
     console.error("Saba AI connection error:", error);
     if (error.name === "AbortError") throw new Error("Timeout");
-    if (error.message === "404" || error.message === "403") throw error;
     if (error instanceof TypeError) throw new Error("Network");
     throw error;
   } finally {
@@ -2023,6 +2238,25 @@ function updateAssistantGreeting() {
   }
 }
 
+function setAssistantPanelOpen(isOpen) {
+  const assistant = document.getElementById("aiAssistant");
+  const panel = document.getElementById("assistantPanel");
+  const launcher = document.getElementById("assistantLauncher");
+  assistant.classList.toggle("is-open", isOpen);
+  panel.classList.toggle("hidden", !isOpen);
+  launcher.setAttribute("aria-expanded", String(isOpen));
+  launcher.setAttribute("title", "Saba Wings AI Asistanı");
+  if (isOpen) document.getElementById("assistantQuestion").focus();
+}
+
+document.getElementById("assistantLauncher").addEventListener("click", () => {
+  setAssistantPanelOpen(true);
+});
+
+document.getElementById("assistantClose").addEventListener("click", () => {
+  setAssistantPanelOpen(false);
+});
+
 async function renderSabaAssistantAnswer(question, promptKey = null) {
   const userQuestion = document.getElementById("assistantUserQuestion");
   const response = document.getElementById("assistantResponse");
@@ -2037,6 +2271,8 @@ async function renderSabaAssistantAnswer(question, promptKey = null) {
     applyTranslations(currentLang, document.getElementById("aiAssistant"));
     return;
   }
+
+  setAssistantPanelOpen(true);
 
   lastAssistantQuestion = normalizedQuestion;
   lastAssistantPromptKey = promptKey;
@@ -2159,12 +2395,20 @@ function renderHeritage(scrollIntoView = false) {
   const section = document.getElementById("heritage");
   const grid = document.getElementById("heritageGrid");
   const destinationCountry = document.getElementById("destCountrySelect").value;
+  const prompt = document.getElementById("heritagePrompt");
   if (!destinationCountry) {
-    section.classList.add("hidden");
+    section.classList.remove("hidden");
+    prompt.classList.remove("hidden");
     grid.replaceChildren();
+    document.getElementById("heritageHeading").textContent =
+      I18N[currentLang].heritageHeading;
+    document.getElementById("heritageSub").textContent =
+      I18N[currentLang].heritageSub;
+    prompt.textContent = I18N[currentLang].destinationPrompt;
     return;
   }
 
+  prompt.classList.add("hidden");
   const isTurkishDestination = destinationCountry === "TR";
   const items = isTurkishDestination ? TURKEY_HERITAGE_ITEMS : YEMEN_HERITAGE_ITEMS;
   section.classList.remove("hidden");
@@ -2174,7 +2418,7 @@ function renderHeritage(scrollIntoView = false) {
     I18N[currentLang][isTurkishDestination ? "turkeyHeritageSub" : "heritageSub"];
   grid.innerHTML = items.map(
     (item, index) => `
-      <button type="button" class="tilt-card city-card" data-city-index="${index}">
+      <button type="button" class="tilt-card city-card" data-city-index="${index}" data-city-code="${item.code}">
         <img alt="" loading="lazy" decoding="async" />
         <div class="tilt-body">
           <h3>${localizedCityText(item, "title")}</h3>
@@ -2290,7 +2534,7 @@ function renderCityDetails() {
   applyTranslations(currentLang, document.getElementById("cityDetails"));
 }
 
-function showCityDetails(city) {
+function showCityDetails(city, pushHistory = true) {
   selectedCity = city;
   selectedGalleryIndex = 0;
   renderCityDetails();
@@ -2298,7 +2542,37 @@ function showCityDetails(city) {
   document.getElementById("aboutPage").classList.add("hidden");
   document.getElementById("cityDetails").classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
+  if (pushHistory) {
+    window.history.pushState({ view: "city", cityCode: city.code }, "", `#city-${city.code}`);
+  }
 }
+
+function closeCityDetails() {
+  document.getElementById("cityDetails").classList.add("hidden");
+  document.getElementById("homeSections").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function findCityByCode(code) {
+  return [...TURKEY_HERITAGE_ITEMS, ...YEMEN_HERITAGE_ITEMS]
+    .find((city) => city.code === code);
+}
+
+window.addEventListener("popstate", (event) => {
+  if (event.state?.view === "city") {
+    const city = findCityByCode(event.state.cityCode);
+    if (city) showCityDetails(city, false);
+    return;
+  }
+  closeCityDetails();
+});
+
+document.getElementById("openFeatures").addEventListener("click", () => {
+  const accordion = document.getElementById("featureAccordion");
+  const isOpen = accordion.classList.toggle("is-collapsed") === false;
+  document.getElementById("openFeatures").setAttribute("aria-expanded", String(isOpen));
+  applyTranslations(currentLang, accordion);
+});
 
 document.getElementById("cityGalleryPrevious").addEventListener("click", () => {
   changeCityGalleryPhoto(-1);
@@ -2316,9 +2590,11 @@ document.getElementById("cityGalleryDots").addEventListener("click", (event) => 
 });
 
 document.getElementById("backToHome").addEventListener("click", () => {
-  document.getElementById("cityDetails").classList.add("hidden");
-  document.getElementById("homeSections").classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (window.history.state?.view === "city") {
+    window.history.back();
+  } else {
+    closeCityDetails();
+  }
 });
 
 document.getElementById("backFromAbout").addEventListener("click", () => {
@@ -2377,6 +2653,43 @@ function renderBookings() {
   applyTranslations(currentLang, container);
 }
 
+function openBookingsView() {
+  renderBookings();
+  document.getElementById("bookingsViewModal").classList.remove("hidden");
+}
+
+function closeBookingsView() {
+  document.getElementById("bookingsViewModal").classList.add("hidden");
+}
+
+function openContactView() {
+  document.getElementById("contactViewModal").classList.remove("hidden");
+}
+
+function closeContactView() {
+  document.getElementById("contactViewModal").classList.add("hidden");
+}
+
+document.getElementById("openBookingsView").addEventListener("click", openBookingsView);
+document.getElementById("closeBookingsView").addEventListener("click", closeBookingsView);
+document.getElementById("openContactView").addEventListener("click", openContactView);
+document.getElementById("closeContactView").addEventListener("click", closeContactView);
+
+document.querySelectorAll('a[href="#my-bookings"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    openBookingsView();
+  });
+});
+
+document.getElementById("bookingsViewModal").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) closeBookingsView();
+});
+
+document.getElementById("contactViewModal").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) closeContactView();
+});
+
 function openTicketModal(bookingId, printImmediately = false) {
   const booking = bookings.find((item) => String(item.id) === String(bookingId));
   if (!booking) {
@@ -2411,6 +2724,16 @@ document.getElementById("ticketPrintModal").addEventListener("click", (event) =>
 });
 
 window.openBookingModal = function (flightId) {
+  const originSelect = document.getElementById("originSelect");
+  const destSelect = document.getElementById("destSelect");
+  if (!originSelect.value || !destSelect.value) {
+    const firstEmptyCity = !originSelect.value ? originSelect : destSelect;
+    document.getElementById("searchSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    firstEmptyCity.focus({ preventScroll: true });
+    showToast(I18N[currentLang].citySelectionRequired);
+    return;
+  }
+
   activeFlight = FLIGHTS_DATA.find((f) => f.id === flightId);
   selectedSeat = null;
   if (!activeFlight) return;
@@ -2730,6 +3053,23 @@ document.getElementById("destCountrySelect").addEventListener("change", () => {
   renderHeritage(true);
 });
 
+document.getElementById("destSelect").addEventListener("change", () => {
+  const cityCode = document.getElementById("destSelect").value;
+  if (!cityCode) {
+    renderHeritage();
+    return;
+  }
+  renderHeritage(true);
+  window.requestAnimationFrame(() => {
+    const card = document.querySelector(`.city-card[data-city-code="${cityCode}"]`);
+    document.querySelectorAll(".city-card.is-highlighted")
+      .forEach((element) => element.classList.remove("is-highlighted"));
+    if (!card) return;
+    card.classList.add("is-highlighted");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+
 document.getElementById("closeBookingModal").addEventListener("click", () => {
   document.getElementById("bookingModal").classList.add("hidden");
 });
@@ -2978,7 +3318,11 @@ document.querySelectorAll("[data-drawer-target]").forEach((link) => {
     }
     const target = document.querySelector(link.dataset.drawerTarget);
     closeSideDrawer();
-    if (target) {
+    if (link.dataset.drawerTarget === "#my-bookings") {
+      openBookingsView();
+    } else if (link.dataset.drawerTarget === "#contact") {
+      openContactView();
+    } else if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
@@ -2989,7 +3333,7 @@ document.getElementById("navContactLink").addEventListener("click", (event) => {
   document.getElementById("aboutPage").classList.add("hidden");
   document.getElementById("cityDetails").classList.add("hidden");
   document.getElementById("homeSections").classList.remove("hidden");
-  document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+  openContactView();
 });
 
 document.getElementById("contactForm").addEventListener("submit", (event) => {
@@ -3060,12 +3404,16 @@ document.getElementById("contactForm").addEventListener("submit", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeSideDrawer();
+  if (event.key !== "Escape") return;
+  closeSideDrawer();
+  closeBookingsView();
+  closeContactView();
 });
 
 let guideFadeTimer = null;
 let guideAutoHideTimer = null;
 let guideAutoHideComplete = false;
+const GUIDE_AUTO_HIDE_DELAY_MS = 60 * 1000;
 
 function startGuideMessageAutoHide() {
   if (guideAutoHideTimer !== null || guideAutoHideComplete) return;
@@ -3073,7 +3421,7 @@ function startGuideMessageAutoHide() {
     guideAutoHideTimer = null;
     guideAutoHideComplete = true;
     setGuideMessageVisibility(false);
-  }, 15000);
+  }, GUIDE_AUTO_HIDE_DELAY_MS);
 }
 
 function setGuideMessageVisibility(isVisible) {
@@ -3156,14 +3504,20 @@ function applyLanguage(language) {
   if (!SUPPORTED_LANGUAGES.includes(language)) return;
   currentLang = language;
   localStorage.setItem("saba_language", currentLang);
+  document.documentElement.setAttribute("lang", currentLang);
+  document.documentElement.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
   document.getElementById("langSelect").value = currentLang;
   document.getElementById("drawerLangSelect").value = currentLang;
+  document.getElementById("authLangSelect").value = currentLang;
   const toast = document.getElementById("toast");
   toast.classList.add("hidden");
   clearTimeout(toast._timer);
   const dateInput = document.getElementById("dateInput");
   dateInput.setAttribute("lang", currentLang);
   dateInput.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+  dateCalendarMonth = null;
+  updateLocalizedDateDisplay();
+  renderDateCalendar();
 
   applyTranslations(currentLang);
   updateAssistantGreeting();
@@ -3181,6 +3535,7 @@ function applyLanguage(language) {
   updateAuthUI();
   renderFlights();
   renderHeritage();
+  updateRouteRadarText();
   renderCityDetails();
   renderBookings();
   if (activeFlight && !document.getElementById("bookingModal").classList.contains("hidden")) {
@@ -3196,7 +3551,14 @@ document.getElementById("langSelect").addEventListener("change", (event) => {
   applyLanguage(event.target.value);
 });
 
+document.getElementById("authLangSelect").addEventListener("change", (event) => {
+  applyLanguage(event.target.value);
+});
+
 document.getElementById("dateInput").addEventListener("change", () => {
+  dateCalendarMonth = null;
+  updateLocalizedDateDisplay();
+  renderDateCalendar();
   renderFlights();
   if (activeFlight && !document.getElementById("bookingModal").classList.contains("hidden")) {
     renderBookingModal();
@@ -3574,8 +3936,151 @@ function initializeGlobeFlight() {
   window.requestAnimationFrame(animate);
 }
 
-initializeGlobeFlight();
+const ROUTE_RADAR_PRESETS = {
+  "istanbul-sana": {
+    origin: { x: 92, y: 76 },
+    destination: { x: 430, y: 224 },
+    control1: { x: 190, y: 42 },
+    control2: { x: 332, y: 108 },
+    originLabel: "Istanbul",
+    destinationLabel: "Sana'a",
+    labelKey: "routeIstanbulSana",
+    durationKey: "routeDurationIstanbulSana",
+    layoverKey: "routeLayoverIstanbulSana"
+  },
+  "istanbul-aden": {
+    origin: { x: 92, y: 76 },
+    destination: { x: 430, y: 224 },
+    control1: { x: 184, y: 110 },
+    control2: { x: 350, y: 176 },
+    originLabel: "Istanbul",
+    destinationLabel: "Aden",
+    labelKey: "routeIstanbulAden",
+    durationKey: "routeDurationIstanbulAden",
+    layoverKey: "routeLayoverIstanbulAden"
+  },
+  "antalya-sana": {
+    origin: { x: 112, y: 112 },
+    destination: { x: 430, y: 224 },
+    control1: { x: 210, y: 62 },
+    control2: { x: 350, y: 124 },
+    originLabel: "Antalya",
+    destinationLabel: "Sana'a",
+    labelKey: "routeAntalyaSana",
+    durationKey: "routeDurationAntalyaSana",
+    layoverKey: "routeLayoverAntalyaSana"
+  },
+  "ankara-sana": {
+    origin: { x: 142, y: 58 },
+    destination: { x: 430, y: 224 },
+    control1: { x: 236, y: 30 },
+    control2: { x: 340, y: 132 },
+    originLabel: "Ankara",
+    destinationLabel: "Sana'a",
+    labelKey: "routeAnkaraSana",
+    durationKey: "routeDurationAnkaraSana",
+    layoverKey: "routeLayoverAnkaraSana"
+  }
+};
+
+let activeRouteRadarKey = "istanbul-sana";
+let routeRadarSegment = null;
+
+function updateRouteRadarText() {
+  const route = ROUTE_RADAR_PRESETS[activeRouteRadarKey];
+  if (!route) return;
+  const translations = I18N[currentLang];
+  document.getElementById("routeActiveName").textContent = translations[route.labelKey];
+  document.getElementById("routeDuration").textContent = translations[route.durationKey];
+  document.getElementById("routeLayover").textContent = translations[route.layoverKey];
+  document.getElementById("routeOriginLabel").textContent = route.originLabel;
+  document.getElementById("routeDestinationLabel").textContent = route.destinationLabel;
+}
+
+function setRouteRadarPreset(routeKey) {
+  const route = ROUTE_RADAR_PRESETS[routeKey];
+  if (!route) return;
+  activeRouteRadarKey = routeKey;
+  routeRadarSegment = globeCubic(
+    route.origin,
+    route.control1,
+    route.control2,
+    route.destination
+  );
+  const path = globePathToSvg([routeRadarSegment]).replace(/ Z$/, "");
+  document.getElementById("routeArc").setAttribute("d", path);
+  document.getElementById("routeTrail").setAttribute("d", path);
+  document.getElementById("routeOrigin").setAttribute(
+    "transform",
+    `translate(${route.origin.x} ${route.origin.y})`
+  );
+  document.getElementById("routeDestination").setAttribute(
+    "transform",
+    `translate(${route.destination.x} ${route.destination.y})`
+  );
+  document.getElementById("routeOriginLabel").setAttribute("x", route.origin.x);
+  document.getElementById("routeOriginLabel").setAttribute("y", route.origin.y - 18);
+  document.getElementById("routeDestinationLabel").setAttribute("x", route.destination.x);
+  document.getElementById("routeDestinationLabel").setAttribute("y", route.destination.y + 30);
+  document.querySelectorAll("[data-route]").forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.route === routeKey);
+  });
+  updateRouteRadarText();
+}
+
+function initializeRouteRadar() {
+  const card = document.getElementById("routeRadar");
+  const plane = document.getElementById("routePlaneMarker");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  let progress = 0;
+  let lastFrame = 0;
+
+  setRouteRadarPreset(activeRouteRadarKey);
+  document.querySelectorAll("[data-route]").forEach((button) => {
+    button.addEventListener("click", () => setRouteRadarPreset(button.dataset.route));
+  });
+
+  if (!coarsePointer && !reducedMotion) {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      card.style.transform =
+        `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  function animate(timestamp) {
+    if (!routeRadarSegment) {
+      window.requestAnimationFrame(animate);
+      return;
+    }
+    const delta = lastFrame ? Math.min(timestamp - lastFrame, 80) : 16;
+    lastFrame = timestamp;
+    if (!reducedMotion) progress = (progress + delta / 13000) % 1;
+    else progress = 0.68;
+    const point = globePointOnCubic(routeRadarSegment, progress);
+    const tangent = globeCubicTangent(routeRadarSegment, progress);
+    const angle = Math.atan2(tangent.y, tangent.x) * 180 / Math.PI;
+    plane.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
+    window.requestAnimationFrame(animate);
+  }
+
+  window.requestAnimationFrame(animate);
+}
+
+initializeRouteRadar();
 document.getElementById("dateInput").valueAsDate = new Date(Date.now() + 86400000 * 7);
+document.getElementById("originCountrySelect").value = "";
+document.getElementById("destCountrySelect").value = "";
+document.getElementById("originSelect").value = "";
+document.getElementById("destSelect").value = "";
 applyLanguage(currentLang);
+setGuideMessageVisibility(true);
+startGuideMessageAutoHide();
 void initializeSupabaseAuth();
 loadBookingsFromSupabase();
