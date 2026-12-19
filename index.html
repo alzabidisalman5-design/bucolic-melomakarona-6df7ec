@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="tr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>أجنحة سبأ | حجز رحلات اليمن وتركيا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -15,23 +15,23 @@
     <div class="container nav-content">
       <a href="#top" class="brand">
         <div>
-          <strong data-i18n="brandName">أجنحة سبأ</strong>
-          <small data-i18n="brandSub">تركيا ⇄ اليمن</small>
+          <strong data-i18n="brandName">Saba Wings</strong>
+          <small data-i18n="brandSub">Türkiye ⇄ Yemen</small>
         </div>
       </a>
 
       <nav class="nav-links" data-i18n-aria-label="navAriaLabel" aria-label="روابط التنقل">
-        <a href="#flights" data-i18n="navFlights">الرحلات</a>
-        <a href="#heritage" data-i18n="navHeritage">تراث وثقافة اليمن</a>
-        <a href="#my-bookings" data-i18n="navBookings">حجوزاتي</a>
-        <a id="navContactLink" href="#contact" data-i18n="navContact">تواصل معنا</a>
+        <a href="#flights" data-i18n="navFlights">Uçuşlar</a>
+        <a href="#heritage" data-i18n="navHeritage">Yemen ve Türkiye Destinasyonları</a>
+        <a href="#my-bookings" data-i18n="navBookings">Biletlerim</a>
+        <a id="navContactLink" href="#contact" data-i18n="navContact">Bize Ulaş</a>
       </nav>
 
       <div class="nav-actions">
         <label class="sr-only" for="langSelect" data-i18n="languageLabel">اللغة</label>
         <select id="langSelect" class="btn btn-ghost language-select" data-i18n-aria-label="languageLabel" aria-label="Language">
           <option value="ar">AR</option>
-          <option value="tr">TR</option>
+          <option value="tr" selected>TR ▼</option>
           <option value="en">EN</option>
         </select>
         <button id="authBtn" class="btn btn-primary" type="button" data-i18n="loginBtn">تسجيل الدخول</button>
@@ -43,92 +43,161 @@
   <main id="top">
     <div id="homeSections">
     <section class="hero">
+      <div class="hero-panorama">
+        <div class="guide-welcome">
+          <button
+            id="guideCharacterButton"
+            class="guide-character"
+            type="button"
+            data-i18n-aria-label="guideToggle"
+            aria-label="Hoş geldiniz mesajını göster veya gizle"
+            aria-expanded="true"
+            aria-controls="guideMessage"
+          >
+            <img
+              src="saba-yemeni-guide-transparent.png"
+              alt=""
+              decoding="async"
+            />
+          </button>
+          <div id="guideMessage" class="guide-message" role="status">
+            <button
+              id="guideMessageClose"
+              class="guide-message-close"
+              type="button"
+              data-i18n-aria-label="guideClose"
+              data-i18n-title="guideClose"
+              aria-label="Mesajı kapat"
+              title="Mesajı kapat"
+            >×</button>
+            <span class="guide-message-mark" aria-hidden="true">✦</span>
+            <p data-i18n="guideWelcome">Saba Wings'e hoş geldiniz!</p>
+          </div>
+        </div>
+      </div>
+
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="guide-welcome">
-            <button
-              id="guideCharacterButton"
-              class="guide-character"
-              type="button"
-              data-i18n-aria-label="guideToggle"
-              aria-label="إظهار أو إخفاء رسالة المرشد"
-              aria-expanded="true"
-              aria-controls="guideMessage"
-            >
-              <img
-                src="saba-yemeni-guide-transparent.png"
-                alt=""
-                decoding="async"
-              />
-            </button>
-            <div id="guideMessage" class="guide-message" role="status">
-              <button
-                id="guideMessageClose"
-                class="guide-message-close"
-                type="button"
-                data-i18n-aria-label="guideClose"
-                data-i18n-title="guideClose"
-                aria-label="إغلاق الرسالة"
-                title="إغلاق الرسالة"
-              >×</button>
-              <span class="guide-message-mark" aria-hidden="true">✦</span>
-              <p data-i18n="guideWelcome">مرحباً بك في أجنحة سبأ!</p>
+          <span class="tag" data-i18n="heroTag">Planlı Uçuşlar • Türkiye ⇄ Yemen</span>
+          <h1 data-i18n="heroTitle">Türkiye ile Yemen arasında seyahat edin</h1>
+          <p data-i18n="heroDesc">معنا تجدون خدمة أسرع وأسهل، وأرخص الأسعار وأرقى الخدمات.</p>
+          <button id="openFeatures" class="feature-pill" type="button" aria-expanded="false" aria-controls="featureAccordion">
+            <span aria-hidden="true">✦</span>
+            <span data-i18n="featurePill">Özelliklerimiz</span>
+            <span class="feature-pill-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="featureAccordion" class="feature-accordion is-collapsed" role="region" aria-labelledby="openFeatures">
+            <div class="feature-list">
+              <article>
+                <span aria-hidden="true">01</span>
+                <p data-i18n="featureService">Daha hızlı ve kolay hizmet, daha uygun fiyatlar ve daha yüksek kalite.</p>
+              </article>
+              <article>
+                <span aria-hidden="true">02</span>
+                <p data-i18n="featurePdf">Anında PDF bilet indirme desteği.</p>
+              </article>
+              <article>
+                <span aria-hidden="true">03</span>
+                <p data-i18n="featureDestinations">Bir destinasyon seçmek, kullanıcıyı fotoğraflı şehirler ve önemli noktalar genel bakışına otomatik olarak götürür.</p>
+              </article>
             </div>
           </div>
-          <span class="tag" data-i18n="heroTag">رحلات مباشرة ومجدولة • تركيا ↔ اليمن</span>
-          <h1 data-i18n="heroTitle">سافر بين تركيا واليمن</h1>
-          <p data-i18n="heroDesc">
-            رحلات مجدولة، اختيار تفاعلي للمقاعد، وتذكرة PDF فورية.
-          </p>
           <div class="hero-cta">
-            <a href="#flights" class="btn btn-primary" data-i18n="exploreFlights">استعرض الرحلات</a>
+            <a href="#flights" class="btn btn-primary" data-i18n="exploreFlights">Uçuşları Gör</a>
           </div>
         </div>
 
-        <div class="globe-card">
-          <div id="globeCanvas" class="globe-canvas" data-i18n-aria-label="globeAriaLabel" aria-label="مشهد لمسار الطيران بين تركيا واليمن">
-            <div id="globeFallback" class="globe-fallback" aria-hidden="true">
-              <svg class="globe-fallback-map" viewBox="0 0 500 300" preserveAspectRatio="none">
-                <path class="globe-route-path" d="M92 76 C190 42 228 60 286 112 S380 194 430 224" />
-                <circle class="globe-route-node" cx="92" cy="76" r="6" />
-                <circle class="globe-route-node globe-route-node-end" cx="430" cy="224" r="6" />
-              </svg>
-              <span class="globe-country-label globe-country-turkey" data-i18n="countryTurkey">
-                تركيا
-              </span>
-              <span class="globe-country-label globe-country-yemen" data-i18n="countryYemen">
-                اليمن
-              </span>
-              <span class="globe-plane globe-route-plane" aria-hidden="true">✈</span>
-              <span
-                class="globe-plane globe-background-plane globe-background-plane-one"
-                aria-hidden="true"
-              >✈</span>
-              <span
-                class="globe-plane globe-background-plane globe-background-plane-two"
-                aria-hidden="true"
-              >✈</span>
-              <span
-                class="globe-plane globe-background-plane globe-background-plane-three"
-                aria-hidden="true"
-              >✈</span>
+        <div id="routeRadar" class="globe-card route-radar">
+          <header class="route-radar-head">
+            <div>
+              <span class="route-radar-kicker" data-i18n="routeRadarKicker">AIRLINE ROUTE RADAR</span>
+              <strong id="routeRadarTitle" data-i18n="globeTitle">Türkiye-Yemen uçuş rotası</strong>
             </div>
+            <span class="route-radar-live"><i aria-hidden="true"></i> LIVE</span>
+          </header>
+          <div id="globeCanvas" class="globe-canvas route-radar-stage" aria-label="Türkiye-Yemen interaktif uçuş rotası">
+            <svg class="route-radar-svg" viewBox="0 0 500 300" role="img" aria-labelledby="routeRadarSvgTitle">
+              <title id="routeRadarSvgTitle">Türkiye-Yemen uçuş rotası</title>
+              <defs>
+                <pattern id="radarGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <path d="M50 0H0V50" fill="none" stroke="rgba(94,234,212,.13)" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="routeArcGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#5eead4"/>
+                  <stop offset=".55" stop-color="#f5d76e"/>
+                  <stop offset="1" stop-color="#eab308"/>
+                </linearGradient>
+                <filter id="routeGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect width="500" height="300" fill="url(#radarGrid)"/>
+              <path id="routeTrail" class="route-trail" d="M92 76 C190 42 228 60 286 112 S380 194 430 224"/>
+              <path id="routeArc" class="route-arc" d="M92 76 C190 42 228 60 286 112 S380 194 430 224"/>
+              <g id="routeOrigin" class="route-beacon">
+                <circle r="14" class="route-beacon-ring"/>
+                <circle r="5" class="route-beacon-core"/>
+              </g>
+              <g id="routeDestination" class="route-beacon route-beacon-end">
+                <circle r="14" class="route-beacon-ring"/>
+                <circle r="5" class="route-beacon-core"/>
+              </g>
+              <g id="routePlaneMarker" class="route-plane-marker" aria-hidden="true">
+                <path d="M-10 0 8-5 4 0 8 5Z"/>
+              </g>
+              <text id="routeOriginLabel" class="route-map-label" x="92" y="62">Istanbul</text>
+              <text id="routeDestinationLabel" class="route-map-label" x="430" y="252">Sana'a</text>
+            </svg>
           </div>
-          <div class="globe-caption">
-            <strong data-i18n="globeTitle">مسار الطيران بين تركيا واليمن</strong>
-            <span data-i18n="globeSub">مسار جوي تقريبي بين تركيا واليمن</span>
+          <div class="route-city-pins" aria-label="City pins">
+            <button type="button" data-route="istanbul-sana">Istanbul</button>
+            <button type="button" data-route="antalya-sana">Antalya</button>
+            <button type="button" data-route="istanbul-sana">Sana'a</button>
+            <button type="button" data-route="istanbul-aden">Aden</button>
+          </div>
+          <div class="route-presets" aria-label="Quick routes">
+            <button type="button" data-route="istanbul-sana" data-i18n="routeIstanbulSana">Istanbul ⇄ Sana'a</button>
+            <button type="button" data-route="istanbul-aden" data-i18n="routeIstanbulAden">Istanbul ⇄ Aden</button>
+            <button type="button" data-route="ankara-sana" data-i18n="routeAnkaraSana">Ankara ⇄ Sana'a</button>
+          </div>
+          <div class="route-telemetry">
+            <span><small data-i18n="routeActiveLabel">ACTIVE ROUTE</small><strong id="routeActiveName">Istanbul ⇄ Sana'a</strong></span>
+            <span><small data-i18n="routeDurationLabel">EST. DURATION</small><strong id="routeDuration">7 sa 15 dk</strong></span>
+            <span><small data-i18n="routeLayoverLabel">LAYOVER</small><strong id="routeLayover">1 aktarma • Dubai</strong></span>
           </div>
         </div>
 
         <section id="aiAssistant" class="ai-assistant" aria-labelledby="aiAssistantTitle">
-          <div class="ai-assistant-card">
+          <button
+            id="assistantLauncher"
+            class="ai-assistant-launcher"
+            type="button"
+            aria-expanded="false"
+            aria-controls="assistantPanel"
+            aria-label="Saba Wings AI Asistanı"
+            title="Saba Wings AI Asistanı"
+          >
+            <svg class="ai-assistant-orbit-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle class="ai-orbit-ring" cx="32" cy="32" r="22"></circle>
+              <path class="ai-sparkle-plane" d="M13 35l37-20-14 38-7-15-16-3z"></path>
+              <path class="ai-sparkle" d="M48 9l2.2 5.8L56 17l-5.8 2.2L48 25l-2.2-5.8L40 17l5.8-2.2L48 9z"></path>
+            </svg>
+            <span class="ai-fab-badge" aria-hidden="true">AI</span>
+          </button>
+          <div id="assistantPanel" class="ai-assistant-card hidden">
             <header class="ai-assistant-header">
-              <span class="ai-assistant-icon" aria-hidden="true">✦</span>
+              <svg class="ai-assistant-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <circle class="ai-orbit-ring" cx="32" cy="32" r="22"></circle>
+                <path class="ai-sparkle-plane" d="M13 35l37-20-14 38-7-15-16-3z"></path>
+                <path class="ai-sparkle" d="M48 9l2.2 5.8L56 17l-5.8 2.2L48 25l-2.2-5.8L40 17l5.8-2.2L48 9z"></path>
+              </svg>
               <div>
                 <span class="ai-assistant-brand" data-i18n="assistantBrand">Saba AI Assistant</span>
                 <h2 id="aiAssistantTitle" data-i18n="assistantTitle">مساعد أجنحة سبأ الذكي</h2>
                 <p data-i18n="assistantIntro">اسأل عن الرحلات والمقاعد والتذاكر ومحطات التوقف.</p>
               </div>
+              <button id="assistantClose" class="ai-assistant-close" type="button" aria-label="إغلاق">×</button>
             </header>
             <form id="assistantForm" class="ai-assistant-form" novalidate>
               <label class="sr-only" for="assistantQuestion" data-i18n="assistantQuestionLabel">اكتب سؤالك</label>
@@ -156,7 +225,6 @@
           </div>
         </section>
       </div>
-    </section>
 
     <section id="searchSection" class="search-section">
       <div class="container">
@@ -171,8 +239,8 @@
           </div>
           <div class="field">
             <label for="originSelect" data-i18n="fromLabel">مدينة المغادرة</label>
-            <select id="originSelect" required disabled>
-              <option value="" data-i18n="selectCountryFirst">اختر الدولة أولاً</option>
+            <select id="originSelect" required>
+              <option value="" data-i18n="selectCity">اختر المدينة</option>
             </select>
           </div>
           <div class="field">
@@ -185,14 +253,32 @@
           </div>
           <div class="field">
             <label for="destSelect" data-i18n="toLabel">مدينة الوصول</label>
-            <select id="destSelect" required disabled>
-              <option value="" data-i18n="selectCountryFirst">اختر الدولة أولاً</option>
+            <select id="destSelect" required>
+              <option value="" data-i18n="selectCity">اختر المدينة</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="dateInput" data-i18n="dateLabel">تاريخ السفر</label>
-            <input id="dateInput" type="date" />
+            <label for="dateInputDisplay" data-i18n="dateLabel">تاريخ السفر</label>
+            <div class="localized-date-picker">
+              <input id="dateInput" type="date" hidden />
+              <button
+                id="dateInputDisplay"
+                class="localized-date-display"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+              ></button>
+              <div id="dateCalendar" class="localized-date-calendar hidden" role="dialog">
+                <div class="localized-date-calendar-head">
+                  <button id="dateCalendarPrev" type="button" aria-label="الشهر السابق">‹</button>
+                  <strong id="dateCalendarTitle"></strong>
+                  <button id="dateCalendarNext" type="button" aria-label="الشهر التالي">›</button>
+                </div>
+                <div id="dateCalendarWeekdays" class="localized-date-weekdays" aria-hidden="true"></div>
+                <div id="dateCalendarGrid" class="localized-date-grid"></div>
+              </div>
+            </div>
           </div>
 
           <div class="field">
@@ -207,6 +293,7 @@
         </form>
       </div>
     </section>
+    </section>
 
     <section id="flights" class="section">
       <div class="container">
@@ -218,74 +305,47 @@
       </div>
     </section>
 
-    <section id="heritage" class="section alt-bg hidden">
+    <section id="heritage" class="section alt-bg">
       <div class="container">
         <div class="section-head">
           <h2 id="heritageHeading" data-i18n="heritageHeading">اليمن: تاريخ وحضارة وطبيعة</h2>
           <p id="heritageSub" data-i18n="heritageSub">بطاقات تفاعلية تبرز أبرز المعالم اليمنية</p>
         </div>
+        <p id="heritagePrompt" class="heritage-prompt" data-i18n="destinationPrompt">İncelemek için varış noktasını seçin</p>
         <div id="heritageGrid" class="heritage-grid"></div>
       </div>
     </section>
 
-    <section id="my-bookings" class="section">
+    <section id="my-bookings" class="section compact-action-section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="bookingsHeading">حجوزاتي وتذاكري</h2>
-          <p data-i18n="bookingsSub">الحجوزات المحفوظة مع إمكانية الإلغاء وتحرير المقعد فوراً</p>
-        </div>
-        <div id="bookingsList" class="bookings-grid"></div>
+        <button id="openBookingsView" class="compact-action-card" type="button">
+          <span class="compact-action-icon" aria-hidden="true">✈</span>
+          <span>
+            <strong data-i18n="bookingsHeading">حجوزاتي وتذاكري</strong>
+            <small data-i18n="bookingsSub">الحجوزات المحفوظة مع إمكانية الإلغاء وتحرير المقعد فوراً</small>
+          </span>
+          <span class="compact-action-arrow" aria-hidden="true">‹</span>
+        </button>
       </div>
     </section>
 
-    <section id="contact" class="section alt-bg contact-section">
+    <section id="contact" class="section alt-bg compact-action-section contact-section">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="contactHeading">تواصل معنا</h2>
-          <p data-i18n="contactSub">أرسل استفسارك إلى فريق الدعم وسنساعدك.</p>
-        </div>
-        <form id="contactForm" class="contact-form" novalidate>
-          <div class="contact-fields">
-            <div class="field">
-              <label for="contactName" data-i18n="contactFullName">الاسم الكامل</label>
-              <input id="contactName" name="name" type="text" autocomplete="name" maxlength="120" required />
-            </div>
-            <div class="field">
-              <label for="contactEmail" data-i18n="contactEmail">البريد الإلكتروني</label>
-              <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="254" required />
-            </div>
-            <div class="field">
-              <label for="contactIssueType" data-i18n="contactIssueType">نوع المشكلة</label>
-              <select id="contactIssueType" name="issueType" required>
-                <option value="" data-i18n="contactIssuePlaceholder">اختر نوع المشكلة</option>
-                <option value="booking" data-i18n="contactIssueBooking">مشكلة في الحجز</option>
-                <option value="payment" data-i18n="contactIssuePayment">مشكلة في الدفع/التذكرة PDF</option>
-                <option value="change" data-i18n="contactIssueChange">تعديل/إلغاء رحلة</option>
-                <option value="general" data-i18n="contactIssueGeneral">استفسار عام</option>
-                <option value="other" data-i18n="contactIssueOther">أخرى</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="contactBookingNumber" data-i18n="contactBookingNumber">رقم الحجز (اختياري)</label>
-              <input id="contactBookingNumber" name="bookingNumber" type="text" maxlength="80" />
-            </div>
-            <div class="field contact-description-field">
-              <label for="contactDescription" data-i18n="contactDescription">وصف المشكلة</label>
-              <textarea id="contactDescription" name="description" rows="6" maxlength="3000" required></textarea>
-            </div>
-          </div>
-          <div class="contact-form-footer">
-            <p id="contactFeedback" class="contact-feedback hidden" role="status" aria-live="polite"></p>
-            <button type="submit" class="btn btn-primary" data-i18n="contactSubmit">إرسال الرسالة</button>
-          </div>
-        </form>
+        <button id="openContactView" class="compact-action-card" type="button">
+          <span class="compact-action-icon" aria-hidden="true">✉</span>
+          <span>
+            <strong data-i18n="contactHeading">تواصل معنا</strong>
+            <small data-i18n="contactSub">أرسل استفسارك إلى فريق الدعم وسنساعدك.</small>
+          </span>
+          <span class="compact-action-arrow" aria-hidden="true">‹</span>
+        </button>
       </div>
     </section>
     </div>
 
     <section id="cityDetails" class="section city-details hidden" aria-live="polite">
       <div class="container">
-        <button id="backToHome" class="btn btn-ghost city-back" type="button" data-i18n="backHome">العودة للرئيسية</button>
+        <button id="backToHome" class="btn btn-ghost city-back" type="button" data-i18n="cityBackLabel">← Geri</button>
         <article class="city-detail-card">
           <figure class="city-detail-visual">
             <div class="city-gallery" role="group" data-i18n-aria-label="cityGalleryLabel" aria-label="معرض صور المدينة">
@@ -348,6 +408,66 @@
         </div>
       </div>
     </section>
+
+    <div id="bookingsViewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookingsViewTitle">
+      <div class="modal-card view-modal-card">
+        <div class="modal-head">
+          <div>
+            <h3 id="bookingsViewTitle" data-i18n="bookingsHeading">حجوزاتي وتذاكري</h3>
+            <p data-i18n="bookingsSub">الحجوزات المحفوظة مع إمكانية الإلغاء وتحرير المقعد فوراً</p>
+          </div>
+          <button id="closeBookingsView" class="modal-close" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <div id="bookingsList" class="bookings-grid"></div>
+      </div>
+    </div>
+
+    <div id="contactViewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactViewTitle">
+      <div class="modal-card view-modal-card">
+        <div class="modal-head">
+          <div>
+            <h3 id="contactViewTitle" data-i18n="contactHeading">تواصل معنا</h3>
+            <p data-i18n="contactSub">أرسل استفسارك إلى فريق الدعم وسنساعدك.</p>
+          </div>
+          <button id="closeContactView" class="modal-close" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="contact-fields">
+            <div class="field">
+              <label for="contactName" data-i18n="contactFullName">الاسم الكامل</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail" data-i18n="contactEmail">البريد الإلكتروني</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="254" required />
+            </div>
+            <div class="field">
+              <label for="contactIssueType" data-i18n="contactIssueType">نوع المشكلة</label>
+              <select id="contactIssueType" name="issueType" required>
+                <option value="" data-i18n="contactIssuePlaceholder">اختر نوع المشكلة</option>
+                <option value="booking" data-i18n="contactIssueBooking">مشكلة في الحجز</option>
+                <option value="payment" data-i18n="contactIssuePayment">مشكلة في الدفع/التذكرة PDF</option>
+                <option value="change" data-i18n="contactIssueChange">تعديل/إلغاء رحلة</option>
+                <option value="general" data-i18n="contactIssueGeneral">استفسار عام</option>
+                <option value="other" data-i18n="contactIssueOther">أخرى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contactBookingNumber" data-i18n="contactBookingNumber">رقم الحجز (اختياري)</label>
+              <input id="contactBookingNumber" name="bookingNumber" type="text" maxlength="80" />
+            </div>
+            <div class="field contact-description-field">
+              <label for="contactDescription" data-i18n="contactDescription">وصف المشكلة</label>
+              <textarea id="contactDescription" name="description" rows="6" maxlength="3000" required></textarea>
+            </div>
+          </div>
+          <div class="contact-form-footer">
+            <p id="contactFeedback" class="contact-feedback hidden" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary" data-i18n="contactSubmit">إرسال الرسالة</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </main>
 
   <!-- نافذة حجز المقعد -->
@@ -447,6 +567,16 @@
     <div class="modal-card small-card auth-gate-card">
       <div class="modal-head">
         <h3 id="authTitle" data-i18n="authTitle">حساب المسافر</h3>
+        <select
+          id="authLangSelect"
+          class="auth-language-select"
+          data-i18n-aria-label="languageLabel"
+          aria-label="اللغة"
+        >
+          <option value="ar">AR</option>
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+        </select>
         <button id="closeAuthModal" class="icon-btn" type="button" data-i18n-aria-label="closeLabel" aria-label="إغلاق">✕</button>
       </div>
       <div class="auth-tabs" role="tablist" data-i18n-aria-label="authTabsLabel" aria-label="خيارات الحساب">
