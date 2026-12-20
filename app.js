@@ -51,7 +51,7 @@ const SEAT_ROWS = 10;
 const SEAT_COLUMNS = ["A", "B", "C", "D", "E", "F"];
 const SEAT_CAPACITY = SEAT_ROWS * SEAT_COLUMNS.length;
 const COUNTRY_CITY_CODES = {
-  YE: ["SAH", "ADE", "GXF", "TAI", "RIY", "SCT", "IBB"],
+  YE: ["SAH", "ADE", "GXF", "TAI", "RIY", "HOD", "SCT", "IBB"],
   TR: ["IST", "ESB", "TZX", "AYT", "ADB"]
 };
 const CITY_LABEL_KEYS = {
@@ -64,6 +64,7 @@ const CITY_LABEL_KEYS = {
   GXF: "cityGXF",
   TAI: "cityTAI",
   RIY: "cityRIY",
+  HOD: "cityHOD",
   TZX: "cityTZX",
   AYT: "cityAYT",
   ADB: "cityADB"
@@ -81,6 +82,7 @@ const ASSISTANT_CITY_ALIASES = {
   GXF: ["seiyun", "sayun", "سيئون"],
   TAI: ["taiz", "تعز"],
   RIY: ["mukalla", "al mukalla", "الريان", "المكلا"],
+  HOD: ["hodeidah", "hodiedah", "الحديدة", "الحديه"],
   SCT: ["socotra", "سقطرى"],
   IBB: ["ibb", "إب", "اب"],
   TZX: ["trabzon", "طرابزون"],
@@ -98,6 +100,7 @@ const AIRPORTS = {
   GXF: { offset: 3, lat: 15.966, lon: 48.788 },
   TAI: { offset: 3, lat: 13.685, lon: 44.139 },
   RIY: { offset: 3, lat: 14.662, lon: 49.375 },
+  HOD: { offset: 3, lat: 14.753, lon: 42.976 },
   IBB: { offset: 3, lat: 13.967, lon: 44.183 },
   SCT: { offset: 3, lat: 12.630, lon: 53.905 },
   JED: { offset: 3, lat: 21.679, lon: 39.156 },
@@ -837,12 +840,13 @@ const I18N = {
     logoutBtn: "تسجيل الخروج",
     heroTag: "رحلات مباشرة ومجدولة • تركيا ↔ اليمن",
     heroTitle: "سافر بين تركيا واليمن",
-    heroDesc: "معنا تجدون خدمة أسرع وأسهل، وأرخص الأسعار وأرقى الخدمات.",
     exploreFlights: "استعرض الرحلات",
     guideWelcome: "مرحباً بك في أجنحة سبأ!",
     guideToggle: "إظهار أو إخفاء رسالة المرشد",
     guideClose: "إغلاق الرسالة",
     dateInvalid: "تاريخ غير صالح",
+    calendarPrevious: "الشهر السابق",
+    calendarNext: "الشهر التالي",
     drawerHome: "الرئيسية",
     drawerBooking: "حجز رحلة",
     drawerDestinations: "الوجهات: اليمن - تركيا",
@@ -884,6 +888,11 @@ const I18N = {
     globeTitle: "مسار الطيران بين تركيا واليمن",
     globeSub: "مسار جوي تقريبي بين تركيا واليمن",
     routeRadarKicker: "رادار مسارات الطيران",
+    corridorKicker: "رصيف ممر الرحلات",
+    corridorTurkey: "تركيا",
+    corridorYemen: "اليمن",
+    corridorSearch: "بحث",
+    corridorLive: "مباشر",
     routeActiveLabel: "المسار النشط",
     routeDurationLabel: "المدة التقديرية",
     routeLayoverLabel: "التوقف",
@@ -923,6 +932,7 @@ const I18N = {
     cityGXF: "سيئون (GXF)",
     cityTAI: "تعز (TAI)",
     cityRIY: "الريان / المكلا (RIY)",
+    cityHOD: "الحديدة (HOD)",
     cityTZX: "طرابزون (TZX)",
     cityAYT: "أنطاليا (AYT)",
     cityADB: "إزمير (ADB)",
@@ -1096,12 +1106,13 @@ const I18N = {
     logoutBtn: "Çıkış Yap",
     heroTag: "Planlı Uçuşlar • Türkiye ⇄ Yemen",
     heroTitle: "Türkiye ile Yemen arasında seyahat edin",
-    heroDesc: "Sizlerle daha hızlı ve kolay hizmet, en uygun fiyatlar ve en seçkin ayrıcalıkları bulacaksınız.",
     exploreFlights: "Uçuşları Gör",
     guideWelcome: "Saba Wings'e hoş geldiniz!",
     guideToggle: "Rehber mesajını göster veya gizle",
     guideClose: "Mesajı kapat",
     dateInvalid: "Geçersiz tarih",
+    calendarPrevious: "Önceki ay",
+    calendarNext: "Sonraki ay",
     languageLabel: "Dil",
     drawerHome: "Ana Sayfa",
     drawerBooking: "Uçuş Rezervasyonu",
@@ -1143,6 +1154,11 @@ const I18N = {
     globeTitle: "Türkiye–Yemen uçuş rotası",
     globeSub: "Türkiye ile Yemen arasında örnek uçuş rotası",
     routeRadarKicker: "AIRLINE ROUTE RADAR",
+    corridorKicker: "FLIGHT CORRIDOR DECK",
+    corridorTurkey: "Türkiye",
+    corridorYemen: "Yemen",
+    corridorSearch: "Ara",
+    corridorLive: "CANLI",
     routeActiveLabel: "AKTİF ROTA",
     routeDurationLabel: "TAHMİNİ SÜRE",
     routeLayoverLabel: "AKTARMALAR",
@@ -1182,6 +1198,7 @@ const I18N = {
     cityGXF: "Seyun (GXF)",
     cityTAI: "Taiz (TAI)",
     cityRIY: "Rayyan / Mukalla (RIY)",
+    cityHOD: "Hodeidah (HOD)",
     cityTZX: "Trabzon (TZX)",
     cityAYT: "Antalya (AYT)",
     cityADB: "İzmir (ADB)",
@@ -1355,7 +1372,6 @@ const I18N = {
     logoutBtn: "Sign out",
     heroTag: "Scheduled Flights • Türkiye ↔ Yemen",
     heroTitle: "Travel between Türkiye and Yemen",
-    heroDesc: "With us, you will find faster and easier service, the best prices, and the finest experience.",
     exploreFlights: "Explore Flights",
     guideWelcome: "Welcome to Saba Wings!",
     guideToggle: "Show or hide the guide message",
@@ -1401,6 +1417,11 @@ const I18N = {
     globeTitle: "Türkiye–Yemen flight route",
     globeSub: "Illustrative flight route between Türkiye and Yemen",
     routeRadarKicker: "AIRLINE ROUTE RADAR",
+    corridorKicker: "FLIGHT CORRIDOR DECK",
+    corridorTurkey: "Türkiye",
+    corridorYemen: "Yemen",
+    corridorSearch: "Search",
+    corridorLive: "LIVE",
     routeActiveLabel: "ACTIVE ROUTE",
     routeDurationLabel: "EST. DURATION",
     routeLayoverLabel: "LAYOVER",
@@ -1440,6 +1461,7 @@ const I18N = {
     cityGXF: "Seiyun (GXF)",
     cityTAI: "Taiz (TAI)",
     cityRIY: "Riyan / Al Mukalla (RIY)",
+    cityHOD: "Hodeidah (HOD)",
     cityTZX: "Trabzon (TZX)",
     cityAYT: "Antalya (AYT)",
     cityADB: "Izmir (ADB)",
@@ -1525,7 +1547,9 @@ const I18N = {
     authGoogleError: "Could not start Google sign-in. Please try again later.",
     authOr: "or",
     authSessionError: "Could not verify the current session.",
-    dateInvalid: "Invalid date"
+    dateInvalid: "Invalid date",
+    calendarPrevious: "Previous month",
+    calendarNext: "Next month"
   }
 };
 
@@ -1537,6 +1561,7 @@ const AI_CONFIG = {
 const savedLanguage = localStorage.getItem("saba_language");
 let currentLang = SUPPORTED_LANGUAGES.includes(savedLanguage) ? savedLanguage : "tr";
 let currentUser = null;
+let authSessionChecked = false;
 let bookings = JSON.parse(localStorage.getItem("saba_bookings") || "[]");
 let activeFlight = null;
 let selectedSeat = null;
@@ -1918,7 +1943,7 @@ function updateCityOptions(countrySelectId, citySelectId, preferredCode = "") {
   applyTranslations(currentLang, citySelect);
 }
 
-function refreshCityOptions() {
+function renderSearchForm() {
   const originCity = document.getElementById("originSelect").value;
   const destCity = document.getElementById("destSelect").value;
   updateCityOptions("originCountrySelect", "originSelect", originCity);
@@ -1960,7 +1985,7 @@ function renderFlights(list = FLIGHTS_DATA) {
             <div class="flight-meta" style="margin-top:0.6rem">
               <span>${f.id}</span> •
               <span>${formattedDate}</span> •
-              <span>${f.departure} - ${f.arrival} (${f.duration})</span> •
+              <span>${f.departure} - ${f.arrival} (${f.duration.replace(/^(\d+)h (\d+)m$/, (_, h, m) => formatDuration(h * 60 + Number(m)))})</span> •
               <span>${freeCount} ${I18N[currentLang].seatFree}</span>
             </div>
           </div>
@@ -2887,6 +2912,10 @@ function isBookingAuthorized() {
 }
 
 function promptForBookingAuth() {
+  if (currentUser) {
+    showToast(I18N[currentLang].authSignInRequired);
+    return;
+  }
   setAuthMode("login");
   document.getElementById("authModal").classList.remove("hidden");
   showAuthMessage("authSignInRequired", "warning");
@@ -2894,16 +2923,23 @@ function promptForBookingAuth() {
 }
 
 function applyAuthSession(session) {
-  const confirmedUser = getConfirmedAuthUser(session?.user);
-  currentUser = confirmedUser;
+  const user = session?.user;
+  currentUser = user
+    ? getConfirmedAuthUser(user) || {
+      email: user.email || "",
+      fullName: user.user_metadata?.full_name || user.user_metadata?.name || "",
+      isConfirmed: false
+    }
+    : null;
   updateAuthUI();
   updateAssistantGreeting();
 
-  if (confirmedUser && window.location.hash.includes("access_token=")) {
+  const hashParams = new URLSearchParams(window.location.hash.slice(1));
+  if (user && (hashParams.has("access_token") || hashParams.has("error"))) {
     window.history.replaceState(
-      null,
-      "",
-      `${window.location.pathname}${window.location.search}`
+      {},
+      document.title,
+      window.location.pathname + window.location.search
     );
   }
 }
@@ -2912,7 +2948,9 @@ async function initializeSupabaseAuth() {
   if (!supabaseClient) return;
   supabaseClient.auth.onAuthStateChange((_event, session) => applyAuthSession(session));
   const { data, error } = await supabaseClient.auth.getSession();
+  authSessionChecked = true;
   if (error) {
+    updateAuthUI();
     console.error("Supabase session error:", error.message);
     showToast(I18N[currentLang].authSessionError);
     return;
@@ -3075,7 +3113,7 @@ document.getElementById("closeBookingModal").addEventListener("click", () => {
 });
 
 document.getElementById("authBtn").addEventListener("click", async () => {
-  if (currentUser?.isConfirmed) {
+  if (currentUser) {
     try {
       const { error } = await supabaseClient.auth.signOut();
       if (error) {
@@ -3097,7 +3135,7 @@ document.getElementById("authBtn").addEventListener("click", async () => {
 });
 
 document.getElementById("closeAuthModal").addEventListener("click", () => {
-  if (isBookingAuthorized()) {
+  if (currentUser) {
     document.getElementById("authModal").classList.add("hidden");
   }
 });
@@ -3234,8 +3272,12 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
 
 function updateAuthUI() {
   const btn = document.getElementById("authBtn");
-  const authorized = isBookingAuthorized();
-  btn.setAttribute("data-i18n", authorized ? "logoutBtn" : "loginBtn");
+  const signedIn = Boolean(currentUser);
+  const userLabel = document.getElementById("authUser");
+  userLabel.textContent = currentUser?.fullName || currentUser?.email || "";
+  userLabel.title = userLabel.textContent;
+  userLabel.classList.toggle("hidden", !signedIn || !userLabel.textContent);
+  btn.setAttribute("data-i18n", signedIn ? "logoutBtn" : "loginBtn");
   applyTranslations(currentLang, btn);
   document.getElementById("menuToggle").setAttribute("aria-label", I18N[currentLang].menuToggle);
   document.getElementById("drawerClose").setAttribute("aria-label", I18N[currentLang].drawerClose);
@@ -3244,11 +3286,11 @@ function updateAuthUI() {
     I18N[currentLang].menuToggle
   );
 
-  document.body.classList.toggle("auth-gate-active", !authorized);
+  document.body.classList.toggle("auth-gate-active", !signedIn);
   const authModal = document.getElementById("authModal");
-  authModal.classList.toggle("hidden", authorized);
+  authModal.classList.toggle("hidden", signedIn || (supabaseClient && !authSessionChecked));
 
-  if (authorized) {
+  if (signedIn) {
     clearAuthMessage();
     startGuideMessageAutoHide();
   } else {
@@ -3268,7 +3310,7 @@ if (drawerOverlay.parentElement !== document.body) document.body.appendChild(dra
 if (sideDrawer.parentElement !== document.body) document.body.appendChild(sideDrawer);
 
 function openSideDrawer() {
-  if (!isBookingAuthorized()) return;
+  if (!currentUser) return;
   document.getElementById("sideDrawer").classList.add("open");
   document.getElementById("drawerOverlay").classList.add("open");
   document.getElementById("sideDrawer").setAttribute("aria-hidden", "false");
@@ -3328,13 +3370,18 @@ document.querySelectorAll("[data-drawer-target]").forEach((link) => {
   });
 });
 
-document.getElementById("navContactLink").addEventListener("click", (event) => {
-  event.preventDefault();
-  document.getElementById("aboutPage").classList.add("hidden");
-  document.getElementById("cityDetails").classList.add("hidden");
-  document.getElementById("homeSections").classList.remove("hidden");
-  openContactView();
-});
+const navContactLink = document.getElementById("navContactLink");
+if (navContactLink) {
+  navContactLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    document.getElementById("aboutPage").classList.add("hidden");
+    document.getElementById("cityDetails").classList.add("hidden");
+    document.getElementById("homeSections").classList.remove("hidden");
+    openContactView();
+  });
+} else {
+  console.warn("Selector not found: #navContactLink");
+}
 
 document.getElementById("contactForm").addEventListener("submit", (event) => {
   event.preventDefault();
@@ -3519,7 +3566,9 @@ function applyLanguage(language) {
   updateLocalizedDateDisplay();
   renderDateCalendar();
 
-  applyTranslations(currentLang);
+  applyTranslations(currentLang, document);
+  renderSearchForm();
+  renderCorridorDeck();
   updateAssistantGreeting();
   if (lastAssistantQuestion) {
     const question = lastAssistantPromptKey
@@ -3531,11 +3580,9 @@ function applyLanguage(language) {
   setGuideMessageVisibility(!guideMessage.hidden && !guideMessage.classList.contains("is-fading-out"));
   renderAuthMode();
   renderAuthMessage();
-  refreshCityOptions();
   updateAuthUI();
   renderFlights();
   renderHeritage();
-  updateRouteRadarText();
   renderCityDetails();
   renderBookings();
   if (activeFlight && !document.getElementById("bookingModal").classList.contains("hidden")) {
@@ -3936,109 +3983,119 @@ function initializeGlobeFlight() {
   window.requestAnimationFrame(animate);
 }
 
-const ROUTE_RADAR_PRESETS = {
-  "istanbul-sana": {
-    origin: { x: 92, y: 76 },
-    destination: { x: 430, y: 224 },
-    control1: { x: 190, y: 42 },
-    control2: { x: 332, y: 108 },
-    originLabel: "Istanbul",
-    destinationLabel: "Sana'a",
-    labelKey: "routeIstanbulSana",
-    durationKey: "routeDurationIstanbulSana",
-    layoverKey: "routeLayoverIstanbulSana"
-  },
-  "istanbul-aden": {
-    origin: { x: 92, y: 76 },
-    destination: { x: 430, y: 224 },
-    control1: { x: 184, y: 110 },
-    control2: { x: 350, y: 176 },
-    originLabel: "Istanbul",
-    destinationLabel: "Aden",
-    labelKey: "routeIstanbulAden",
-    durationKey: "routeDurationIstanbulAden",
-    layoverKey: "routeLayoverIstanbulAden"
-  },
-  "antalya-sana": {
-    origin: { x: 112, y: 112 },
-    destination: { x: 430, y: 224 },
-    control1: { x: 210, y: 62 },
-    control2: { x: 350, y: 124 },
-    originLabel: "Antalya",
-    destinationLabel: "Sana'a",
-    labelKey: "routeAntalyaSana",
-    durationKey: "routeDurationAntalyaSana",
-    layoverKey: "routeLayoverAntalyaSana"
-  },
-  "ankara-sana": {
-    origin: { x: 142, y: 58 },
-    destination: { x: 430, y: 224 },
-    control1: { x: 236, y: 30 },
-    control2: { x: 340, y: 132 },
-    originLabel: "Ankara",
-    destinationLabel: "Sana'a",
-    labelKey: "routeAnkaraSana",
-    durationKey: "routeDurationAnkaraSana",
-    layoverKey: "routeLayoverAnkaraSana"
-  }
-};
-
-let activeRouteRadarKey = "istanbul-sana";
+let activeCorridorRoute = { origin: "IST", destination: "SAH" };
 let routeRadarSegment = null;
 
-function updateRouteRadarText() {
-  const route = ROUTE_RADAR_PRESETS[activeRouteRadarKey];
-  if (!route) return;
-  const translations = I18N[currentLang];
-  document.getElementById("routeActiveName").textContent = translations[route.labelKey];
-  document.getElementById("routeDuration").textContent = translations[route.durationKey];
-  document.getElementById("routeLayover").textContent = translations[route.layoverKey];
-  document.getElementById("routeOriginLabel").textContent = route.originLabel;
-  document.getElementById("routeDestinationLabel").textContent = route.destinationLabel;
+function corridorElement(id) {
+  const element = document.getElementById(id);
+  if (!element) console.warn(`Selector not found: #${id}`);
+  return element;
 }
 
-function setRouteRadarPreset(routeKey) {
-  const route = ROUTE_RADAR_PRESETS[routeKey];
-  if (!route) return;
-  activeRouteRadarKey = routeKey;
+function radarMapPoint(code) {
+  const airport = AIRPORTS[code];
+  if (!airport) return { x: 250, y: 150 };
+  const x = 80 + ((airport.lon - 27) / (54 - 27)) * 350;
+  const y = 55 + ((41 - airport.lat) / (41 - 12)) * 190;
+  return {
+    x: Math.max(70, Math.min(430, x)),
+    y: Math.max(55, Math.min(235, y))
+  };
+}
+
+function renderCorridorDeck() {
+  const card = corridorElement("routeRadar");
+  if (!card) return;
+  const { origin: originCode, destination: destinationCode } = activeCorridorRoute;
+  card.dataset.origin = originCode;
+  card.dataset.destination = destinationCode;
+  const origin = radarMapPoint(originCode);
+  const destination = radarMapPoint(destinationCode);
+  const control1 = {
+    x: origin.x + (destination.x - origin.x) * 0.33,
+    y: Math.min(origin.y, destination.y) - 42
+  };
+  const control2 = {
+    x: origin.x + (destination.x - origin.x) * 0.67,
+    y: Math.min(origin.y, destination.y) - 18
+  };
   routeRadarSegment = globeCubic(
-    route.origin,
-    route.control1,
-    route.control2,
-    route.destination
+    origin,
+    control1,
+    control2,
+    destination
   );
   const path = globePathToSvg([routeRadarSegment]).replace(/ Z$/, "");
-  document.getElementById("routeArc").setAttribute("d", path);
-  document.getElementById("routeTrail").setAttribute("d", path);
-  document.getElementById("routeOrigin").setAttribute(
+  corridorElement("routeArc")?.setAttribute("d", path);
+  corridorElement("routeTrail")?.setAttribute("d", path);
+  corridorElement("routeOrigin")?.setAttribute(
     "transform",
-    `translate(${route.origin.x} ${route.origin.y})`
+    `translate(${origin.x} ${origin.y})`
   );
-  document.getElementById("routeDestination").setAttribute(
+  corridorElement("routeDestination")?.setAttribute(
     "transform",
-    `translate(${route.destination.x} ${route.destination.y})`
+    `translate(${destination.x} ${destination.y})`
   );
-  document.getElementById("routeOriginLabel").setAttribute("x", route.origin.x);
-  document.getElementById("routeOriginLabel").setAttribute("y", route.origin.y - 18);
-  document.getElementById("routeDestinationLabel").setAttribute("x", route.destination.x);
-  document.getElementById("routeDestinationLabel").setAttribute("y", route.destination.y + 30);
-  document.querySelectorAll("[data-route]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.route === routeKey);
+  const originLabel = corridorElement("routeOriginLabel");
+  const destinationLabel = corridorElement("routeDestinationLabel");
+  const originName = getCityLabel(originCode).replace(/\s*\([^)]*\)$/, "");
+  const destinationName = getCityLabel(destinationCode).replace(/\s*\([^)]*\)$/, "");
+  if (originLabel) {
+    originLabel.setAttribute("x", origin.x);
+    originLabel.setAttribute("y", origin.y - 18);
+    originLabel.textContent = originName;
+  }
+  if (destinationLabel) {
+    destinationLabel.setAttribute("x", destination.x);
+    destinationLabel.setAttribute("y", destination.y + 30);
+    destinationLabel.textContent = destinationName;
+  }
+  const schedule = createRouteSchedule(originCode, destinationCode);
+  const name = corridorElement("routeActiveName");
+  const duration = corridorElement("routeDuration");
+  const layover = corridorElement("routeLayover");
+  if (name) name.textContent = `${originName} ⇄ ${destinationName}`;
+  if (duration) duration.textContent = formatDuration(schedule.totalMinutes);
+  if (layover) {
+    layover.textContent = schedule.stopCode
+      ? `${I18N[currentLang].ticketOneStop} • ${getAirportLabel(schedule.stopCode)}`
+      : I18N[currentLang].ticketDirect;
+  }
+  const live = card.querySelector(".flight-corridor-live");
+  if (live?.lastChild) live.lastChild.textContent = ` ${I18N[currentLang].corridorLive}`;
+  const buttons = card.querySelectorAll("[data-airport][data-country]");
+  if (!buttons.length) console.warn("Selector not found: #routeRadar [data-airport][data-country]");
+  buttons.forEach((button) => {
+    const active = button.dataset.airport ===
+      (button.dataset.country === "TR" ? originCode : destinationCode);
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
   });
-  updateRouteRadarText();
 }
 
 function initializeRouteRadar() {
-  const card = document.getElementById("routeRadar");
-  const plane = document.getElementById("routePlaneMarker");
+  const card = corridorElement("routeRadar");
+  if (!card) return;
+  const plane = corridorElement("routePlaneMarker");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   let progress = 0;
   let lastFrame = 0;
 
-  setRouteRadarPreset(activeRouteRadarKey);
-  document.querySelectorAll("[data-route]").forEach((button) => {
-    button.addEventListener("click", () => setRouteRadarPreset(button.dataset.route));
+  renderCorridorDeck();
+  card.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-airport][data-country]");
+    if (!button || !card.contains(button)) return;
+    const { airport, country } = button.dataset;
+    if (!COUNTRY_CITY_CODES[country]?.includes(airport)) {
+      console.warn(`Invalid corridor airport: ${country} ${airport}`);
+      return;
+    }
+    if (country === "TR") activeCorridorRoute.origin = airport;
+    else if (country === "YE") activeCorridorRoute.destination = airport;
+    else return;
+    progress = 0;
+    renderCorridorDeck();
   });
 
   if (!coarsePointer && !reducedMotion) {
@@ -4054,6 +4111,21 @@ function initializeRouteRadar() {
     });
   }
 
+  corridorElement("corridorSearchBtn")?.addEventListener("click", () => {
+    const originCountry = corridorElement("originCountrySelect");
+    const originSelect = corridorElement("originSelect");
+    const destCountry = corridorElement("destCountrySelect");
+    const destSelect = corridorElement("destSelect");
+    const searchSection = corridorElement("searchSection");
+    if (!originCountry || !originSelect || !destCountry || !destSelect) return;
+    originCountry.value = "TR";
+    updateCityOptions("originCountrySelect", "originSelect", activeCorridorRoute.origin);
+    destCountry.value = "YE";
+    updateCityOptions("destCountrySelect", "destSelect", activeCorridorRoute.destination);
+    renderHeritage();
+    searchSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   function animate(timestamp) {
     if (!routeRadarSegment) {
       window.requestAnimationFrame(animate);
@@ -4066,7 +4138,7 @@ function initializeRouteRadar() {
     const point = globePointOnCubic(routeRadarSegment, progress);
     const tangent = globeCubicTangent(routeRadarSegment, progress);
     const angle = Math.atan2(tangent.y, tangent.x) * 180 / Math.PI;
-    plane.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
+    plane?.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
     window.requestAnimationFrame(animate);
   }
 
@@ -4083,4 +4155,4 @@ applyLanguage(currentLang);
 setGuideMessageVisibility(true);
 startGuideMessageAutoHide();
 void initializeSupabaseAuth();
-loadBookingsFromSupabase();
+loadBookingsFromSupabase();
