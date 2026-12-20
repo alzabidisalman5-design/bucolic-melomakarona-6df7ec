@@ -50,19 +50,24 @@ body {
 }
 
 .nav-content {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(112px, 1fr) auto minmax(300px, 1fr);
+  grid-template-areas: "logo brand actions";
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   padding-block: 0.9rem;
 }
 
 .brand {
+  grid-area: brand;
   display: flex;
+  justify-self: center;
   align-items: center;
   gap: 0.75rem;
   color: inherit;
   text-decoration: none;
+  text-align: center;
 }
 
 .brand-badge {
@@ -99,8 +104,61 @@ body {
 }
 
 .nav-actions {
+  grid-area: actions;
   display: flex;
+  flex-direction: row;
+  justify-self: end;
   gap: 0.6rem;
+}
+
+#authUser {
+  align-self: center;
+  min-width: 0;
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-airline-logo {
+  grid-area: logo;
+  display: flex;
+  justify-self: start;
+  width: clamp(112px, 10vw, 132px);
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 0.15rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--gold);
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.navbar-airline-logo:hover,
+.navbar-airline-logo:focus-visible {
+  opacity: 0.86;
+  transform: translateY(-1px);
+}
+
+.navbar-airline-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+html[dir="rtl"] .nav-content {
+  grid-template-areas: "actions brand logo";
+  grid-template-columns: minmax(300px, 1fr) auto minmax(112px, 1fr);
+}
+
+html[dir="rtl"] .navbar-airline-logo {
+  justify-self: end;
+}
+
+html[dir="rtl"] .nav-actions {
+  justify-self: start;
 }
 
 .sr-only {
@@ -1013,19 +1071,19 @@ body.auth-gate-active .ai-assistant {
 }
 
 @media (max-width: 480px) {
-  .route-radar {
+  .flight-corridor-deck {
     padding: 0.85rem;
   }
 
-  .route-radar-stage {
+  .flight-corridor-stage {
     height: 190px;
   }
 
-  .route-telemetry {
+  .corridor-telemetry {
     grid-template-columns: 1fr;
   }
 
-  .route-telemetry strong {
+  .corridor-telemetry strong {
     white-space: normal;
   }
 
@@ -1099,20 +1157,22 @@ body.auth-gate-active .ai-assistant {
   backdrop-filter: var(--glass-blur);
 }
 
-.route-radar {
+.flight-corridor-deck {
   position: relative;
   overflow: hidden;
   padding: 1rem;
   background:
-    radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.14), transparent 38%),
-    linear-gradient(145deg, rgba(12, 30, 56, 0.92), rgba(5, 15, 29, 0.9));
+    radial-gradient(circle at 25% 0%, rgba(20, 184, 166, 0.16), transparent 42%),
+    linear-gradient(145deg, rgba(16, 43, 75, 0.9), rgba(5, 15, 29, 0.86));
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.08);
   transform-style: preserve-3d;
   transition: transform 0.18s ease-out;
   will-change: transform;
 }
 
-.route-radar-head {
+.flight-corridor-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1120,23 +1180,23 @@ body.auth-gate-active .ai-assistant {
   margin-bottom: 0.75rem;
 }
 
-.route-radar-head > div {
+.flight-corridor-head > div {
   display: grid;
   gap: 0.15rem;
 }
 
-.route-radar-kicker {
+.flight-corridor-kicker {
   color: #5eead4;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
 
-.route-radar-head strong {
+.flight-corridor-head strong {
   font-size: clamp(1rem, 1.4vw, 1.2rem);
 }
 
-.route-radar-live {
+.flight-corridor-live {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1146,7 +1206,7 @@ body.auth-gate-active .ai-assistant {
   letter-spacing: 0.08em;
 }
 
-.route-radar-live i {
+.flight-corridor-live i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -1159,40 +1219,35 @@ body.auth-gate-active .ai-assistant {
   50% { opacity: 0.35; transform: scale(0.72); }
 }
 
-.route-radar-stage {
+.flight-corridor-stage {
   height: clamp(190px, 20vw, 245px);
   background:
-    radial-gradient(circle at 50% 55%, rgba(20, 184, 166, 0.12), transparent 48%),
-    linear-gradient(145deg, rgba(7, 22, 40, 0.88), rgba(3, 11, 22, 0.96));
+    radial-gradient(ellipse at 50% 85%, rgba(20, 184, 166, 0.14), transparent 55%),
+    linear-gradient(145deg, rgba(7, 22, 40, 0.72), rgba(3, 11, 22, 0.88));
   border: 1px solid rgba(94, 234, 212, 0.14);
 }
 
-.route-radar-svg {
+.flight-corridor-svg {
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 
-.route-trail {
+.corridor-trail {
   fill: none;
   stroke: rgba(94, 234, 212, 0.16);
-  stroke-width: 14;
+  stroke-width: 10;
   stroke-linecap: round;
   filter: blur(5px);
 }
 
-.route-arc {
+.corridor-arc {
   fill: none;
   stroke: url(#routeArcGradient);
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-dasharray: 9 8;
+  stroke-dasharray: none;
   filter: url(#routeGlow);
-  animation: route-dash-flow 1.2s linear infinite;
-}
-
-@keyframes route-dash-flow {
-  to { stroke-dashoffset: -34; }
 }
 
 .route-beacon-ring {
@@ -1237,16 +1292,36 @@ body.auth-gate-active .ai-assistant {
   stroke-linejoin: round;
 }
 
-.route-city-pins,
-.route-presets {
+.corridor-airport-strip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.45rem;
   margin-top: 0.65rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
 }
 
-.route-city-pins button,
-.route-presets button {
+.corridor-airport-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(94, 234, 212, 0.16);
+  border-radius: 12px;
+  background: rgba(7, 17, 30, 0.46);
+}
+
+.corridor-airport-group > span {
+  padding-inline: 0.35rem;
+  color: #5eead4;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.corridor-airport-group button {
   border: 1px solid rgba(94, 234, 212, 0.24);
   border-radius: 999px;
   background: rgba(7, 17, 30, 0.64);
@@ -1258,42 +1333,93 @@ body.auth-gate-active .ai-assistant {
   font-weight: 700;
 }
 
-.route-city-pins button:hover,
-.route-presets button:hover,
-.route-city-pins button.is-active,
-.route-presets button.is-active {
+.corridor-airport-group button:hover,
+.corridor-airport-group button.is-active {
   border-color: var(--gold);
   color: var(--gold);
 }
 
-.route-telemetry {
+.corridor-telemetry {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   gap: 0.65rem;
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.route-telemetry span {
+.corridor-telemetry span {
   display: grid;
   gap: 0.2rem;
   min-width: 0;
 }
 
-.route-telemetry small {
+.corridor-telemetry small {
   color: var(--muted);
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.07em;
 }
 
-.route-telemetry strong {
+.corridor-telemetry strong {
   overflow: hidden;
   color: var(--text);
   font-size: clamp(0.72rem, 1vw, 0.86rem);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.corridor-telemetry .btn {
+  align-self: stretch;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .nav-content {
+    grid-template-columns: minmax(90px, 1fr) auto minmax(230px, 1fr);
+    gap: 0.65rem;
+  }
+
+  html[dir="rtl"] .nav-content {
+    grid-template-columns: minmax(230px, 1fr) auto minmax(90px, 1fr);
+  }
+
+  .nav-actions {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+  }
+
+  #authUser {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 100%;
+    text-align: end;
+  }
+
+  .nav-actions .language-select {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nav-actions .btn-primary {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .nav-actions .menu-toggle {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .corridor-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .corridor-telemetry .btn {
+    grid-column: 1 / -1;
+  }
 }
 
 .globe-canvas {
@@ -2683,6 +2809,46 @@ body.auth-gate-active #aboutPage {
 }
 
 @media (max-width: 480px) {
+  .nav-content {
+    grid-template-columns: 76px auto minmax(190px, 1fr);
+    gap: 0.35rem;
+  }
+
+  html[dir="rtl"] .nav-content {
+    grid-template-columns: minmax(190px, 1fr) auto 76px;
+  }
+
+  .navbar-airline-logo {
+    width: 76px;
+  }
+
+  .brand strong {
+    font-size: 0.95rem;
+  }
+
+  .brand small {
+    font-size: 0.68rem;
+  }
+
+  .nav-actions {
+    gap: 0.35rem;
+  }
+
+  .nav-actions .language-select {
+    min-width: 60px;
+    padding-inline: 0.45rem 1.15rem;
+  }
+
+  .nav-actions .btn-primary {
+    padding-inline: 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .nav-actions .menu-toggle {
+    width: 40px;
+    flex-basis: 40px;
+  }
+
   .ai-assistant-header {
     gap: 0.7rem;
   }
@@ -2727,6 +2893,28 @@ body.auth-gate-active #aboutPage {
 }
 
 @media (max-width: 360px) {
+  .nav-content {
+    grid-template-columns: 48px auto minmax(0, 1fr);
+  }
+
+  html[dir="rtl"] .nav-content {
+    grid-template-columns: minmax(0, 1fr) auto 48px;
+  }
+
+  .navbar-airline-logo {
+    width: 48px;
+  }
+
+  .nav-actions {
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, auto) minmax(0, auto) 40px;
+  }
+
+  .nav-actions .language-select {
+    min-width: 0;
+  }
+
   .aircraft-fuselage {
     width: 96%;
     padding-inline: 0.25rem;
@@ -2989,6 +3177,16 @@ body.auth-gate-active #aboutPage {
     padding: 0 !important;
     overflow: hidden !important;
     background: #fff !important;
+  }
+
+  /* Hide Netlify injected badge/frame */
+  #nl-badge,
+  .nl-badge,
+  #nl-badge-frame,
+  iframe[id^="nl-badge"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 
   body > :not(.ticket-modal) {

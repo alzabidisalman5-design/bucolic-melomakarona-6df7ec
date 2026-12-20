@@ -13,19 +13,23 @@
 <body class="auth-gate-active">
   <header class="navbar">
     <div class="container nav-content">
+      <a class="navbar-airline-logo" href="#top" data-i18n-aria-label="brandName" data-i18n-title="brandName" aria-label="Saba Wings" title="Saba Wings">
+        <svg viewBox="0 0 220 70" aria-hidden="true">
+          <circle cx="34" cy="35" r="25" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M34 14 39 34 34 56 29 34z" fill="currentColor"/>
+          <path d="M7 29 30 33 20 24M61 29 38 33 48 24M10 40 30 36 22 45M58 40 38 36 46 45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+          <path d="M78 35c13-2 19-9 24-19 2 9 7 15 15 18-8 3-13 9-15 19-5-10-11-16-24-18z" fill="currentColor"/>
+          <text x="128" y="33" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="currentColor">SABA WINGS</text>
+          <text x="128" y="49" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5" fill="currentColor">AIRLINE</text>
+        </svg>
+      </a>
+
       <a href="#top" class="brand">
         <div>
           <strong data-i18n="brandName">Saba Wings</strong>
           <small data-i18n="brandSub">Türkiye ⇄ Yemen</small>
         </div>
       </a>
-
-      <nav class="nav-links" data-i18n-aria-label="navAriaLabel" aria-label="روابط التنقل">
-        <a href="#flights" data-i18n="navFlights">Uçuşlar</a>
-        <a href="#heritage" data-i18n="navHeritage">Yemen ve Türkiye Destinasyonları</a>
-        <a href="#my-bookings" data-i18n="navBookings">Biletlerim</a>
-        <a id="navContactLink" href="#contact" data-i18n="navContact">Bize Ulaş</a>
-      </nav>
 
       <div class="nav-actions">
         <label class="sr-only" for="langSelect" data-i18n="languageLabel">اللغة</label>
@@ -34,6 +38,7 @@
           <option value="tr" selected>TR ▼</option>
           <option value="en">EN</option>
         </select>
+        <span id="authUser" class="hidden"></span>
         <button id="authBtn" class="btn btn-primary" type="button" data-i18n="loginBtn">تسجيل الدخول</button>
         <button id="menuToggle" class="menu-toggle" type="button" data-i18n-aria-label="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sideDrawer">☰</button>
       </div>
@@ -80,7 +85,6 @@
         <div class="hero-copy">
           <span class="tag" data-i18n="heroTag">Planlı Uçuşlar • Türkiye ⇄ Yemen</span>
           <h1 data-i18n="heroTitle">Türkiye ile Yemen arasında seyahat edin</h1>
-          <p data-i18n="heroDesc">معنا تجدون خدمة أسرع وأسهل، وأرخص الأسعار وأرقى الخدمات.</p>
           <button id="openFeatures" class="feature-pill" type="button" aria-expanded="false" aria-controls="featureAccordion">
             <span aria-hidden="true">✦</span>
             <span data-i18n="featurePill">Özelliklerimiz</span>
@@ -107,21 +111,18 @@
           </div>
         </div>
 
-        <div id="routeRadar" class="globe-card route-radar">
-          <header class="route-radar-head">
+        <div id="routeRadar" class="globe-card flight-corridor-deck">
+          <header class="flight-corridor-head">
             <div>
-              <span class="route-radar-kicker" data-i18n="routeRadarKicker">AIRLINE ROUTE RADAR</span>
+              <span class="flight-corridor-kicker" data-i18n="corridorKicker">FLIGHT CORRIDOR DECK</span>
               <strong id="routeRadarTitle" data-i18n="globeTitle">Türkiye-Yemen uçuş rotası</strong>
             </div>
-            <span class="route-radar-live"><i aria-hidden="true"></i> LIVE</span>
+            <span class="flight-corridor-live"><i aria-hidden="true"></i> LIVE</span>
           </header>
-          <div id="globeCanvas" class="globe-canvas route-radar-stage" aria-label="Türkiye-Yemen interaktif uçuş rotası">
-            <svg class="route-radar-svg" viewBox="0 0 500 300" role="img" aria-labelledby="routeRadarSvgTitle">
-              <title id="routeRadarSvgTitle">Türkiye-Yemen uçuş rotası</title>
+          <div id="globeCanvas" class="globe-canvas flight-corridor-stage" data-i18n-aria-label="globeTitle" aria-label="Türkiye-Yemen interaktif uçuş rotası">
+            <svg class="flight-corridor-svg" viewBox="0 0 500 300" role="img" aria-labelledby="routeRadarSvgTitle">
+              <title id="routeRadarSvgTitle" data-i18n="globeTitle">Türkiye-Yemen uçuş rotası</title>
               <defs>
-                <pattern id="radarGrid" width="50" height="50" patternUnits="userSpaceOnUse">
-                  <path d="M50 0H0V50" fill="none" stroke="rgba(94,234,212,.13)" stroke-width="1"/>
-                </pattern>
                 <linearGradient id="routeArcGradient" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0" stop-color="#5eead4"/>
                   <stop offset=".55" stop-color="#f5d76e"/>
@@ -132,9 +133,8 @@
                   <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                 </filter>
               </defs>
-              <rect width="500" height="300" fill="url(#radarGrid)"/>
-              <path id="routeTrail" class="route-trail" d="M92 76 C190 42 228 60 286 112 S380 194 430 224"/>
-              <path id="routeArc" class="route-arc" d="M92 76 C190 42 228 60 286 112 S380 194 430 224"/>
+              <path id="routeTrail" class="corridor-trail" d="M92 76 C190 42 228 60 286 112 S380 194 430 224"/>
+              <path id="routeArc" class="corridor-arc" d="M92 76 C190 42 228 60 286 112 S380 194 430 224"/>
               <g id="routeOrigin" class="route-beacon">
                 <circle r="14" class="route-beacon-ring"/>
                 <circle r="5" class="route-beacon-core"/>
@@ -150,21 +150,31 @@
               <text id="routeDestinationLabel" class="route-map-label" x="430" y="252">Sana'a</text>
             </svg>
           </div>
-          <div class="route-city-pins" aria-label="City pins">
-            <button type="button" data-route="istanbul-sana">Istanbul</button>
-            <button type="button" data-route="antalya-sana">Antalya</button>
-            <button type="button" data-route="istanbul-sana">Sana'a</button>
-            <button type="button" data-route="istanbul-aden">Aden</button>
+          <div class="corridor-airport-strip" aria-label="Airport city chips">
+            <div class="corridor-airport-group">
+              <span data-i18n="corridorTurkey">Türkiye</span>
+              <button type="button" data-airport="IST" data-country="TR">IST</button>
+              <button type="button" data-airport="ESB" data-country="TR">ESB</button>
+              <button type="button" data-airport="AYT" data-country="TR">AYT</button>
+              <button type="button" data-airport="TZX" data-country="TR">TZX</button>
+              <button type="button" data-airport="ADB" data-country="TR">ADB</button>
+            </div>
+            <div class="corridor-airport-group">
+              <span data-i18n="corridorYemen">Yemen</span>
+              <button type="button" data-airport="SAH" data-country="YE">SAH</button>
+              <button type="button" data-airport="ADE" data-country="YE">ADE</button>
+              <button type="button" data-airport="RIY" data-country="YE">RIY</button>
+              <button type="button" data-airport="GXF" data-country="YE">GXF</button>
+              <button type="button" data-airport="HOD" data-country="YE">HOD</button>
+              <button type="button" data-airport="TAI" data-country="YE">TAI</button>
+              <button type="button" data-airport="SCT" data-country="YE">SCT</button>
+            </div>
           </div>
-          <div class="route-presets" aria-label="Quick routes">
-            <button type="button" data-route="istanbul-sana" data-i18n="routeIstanbulSana">Istanbul ⇄ Sana'a</button>
-            <button type="button" data-route="istanbul-aden" data-i18n="routeIstanbulAden">Istanbul ⇄ Aden</button>
-            <button type="button" data-route="ankara-sana" data-i18n="routeAnkaraSana">Ankara ⇄ Sana'a</button>
-          </div>
-          <div class="route-telemetry">
+          <div class="corridor-telemetry">
             <span><small data-i18n="routeActiveLabel">ACTIVE ROUTE</small><strong id="routeActiveName">Istanbul ⇄ Sana'a</strong></span>
             <span><small data-i18n="routeDurationLabel">EST. DURATION</small><strong id="routeDuration">7 sa 15 dk</strong></span>
             <span><small data-i18n="routeLayoverLabel">LAYOVER</small><strong id="routeLayover">1 aktarma • Dubai</strong></span>
+            <button id="corridorSearchBtn" class="btn btn-primary" type="button" data-i18n="corridorSearch">Ara</button>
           </div>
         </div>
 
@@ -175,6 +185,8 @@
             type="button"
             aria-expanded="false"
             aria-controls="assistantPanel"
+            data-i18n-aria-label="assistantTitle"
+            data-i18n-title="assistantTitle"
             aria-label="Saba Wings AI Asistanı"
             title="Saba Wings AI Asistanı"
           >
@@ -197,7 +209,7 @@
                 <h2 id="aiAssistantTitle" data-i18n="assistantTitle">مساعد أجنحة سبأ الذكي</h2>
                 <p data-i18n="assistantIntro">اسأل عن الرحلات والمقاعد والتذاكر ومحطات التوقف.</p>
               </div>
-              <button id="assistantClose" class="ai-assistant-close" type="button" aria-label="إغلاق">×</button>
+              <button id="assistantClose" class="ai-assistant-close" type="button" data-i18n-aria-label="closeLabel" aria-label="إغلاق">×</button>
             </header>
             <form id="assistantForm" class="ai-assistant-form" novalidate>
               <label class="sr-only" for="assistantQuestion" data-i18n="assistantQuestionLabel">اكتب سؤالك</label>
@@ -271,9 +283,9 @@
               ></button>
               <div id="dateCalendar" class="localized-date-calendar hidden" role="dialog">
                 <div class="localized-date-calendar-head">
-                  <button id="dateCalendarPrev" type="button" aria-label="الشهر السابق">‹</button>
+                  <button id="dateCalendarPrev" type="button" data-i18n-aria-label="calendarPrevious" aria-label="الشهر السابق">‹</button>
                   <strong id="dateCalendarTitle"></strong>
-                  <button id="dateCalendarNext" type="button" aria-label="الشهر التالي">›</button>
+                  <button id="dateCalendarNext" type="button" data-i18n-aria-label="calendarNext" aria-label="الشهر التالي">›</button>
                 </div>
                 <div id="dateCalendarWeekdays" class="localized-date-weekdays" aria-hidden="true"></div>
                 <div id="dateCalendarGrid" class="localized-date-grid"></div>
@@ -416,7 +428,7 @@
             <h3 id="bookingsViewTitle" data-i18n="bookingsHeading">حجوزاتي وتذاكري</h3>
             <p data-i18n="bookingsSub">الحجوزات المحفوظة مع إمكانية الإلغاء وتحرير المقعد فوراً</p>
           </div>
-          <button id="closeBookingsView" class="modal-close" type="button" aria-label="إغلاق">×</button>
+          <button id="closeBookingsView" class="modal-close" type="button" data-i18n-aria-label="closeLabel" aria-label="إغلاق">×</button>
         </div>
         <div id="bookingsList" class="bookings-grid"></div>
       </div>
@@ -429,7 +441,7 @@
             <h3 id="contactViewTitle" data-i18n="contactHeading">تواصل معنا</h3>
             <p data-i18n="contactSub">أرسل استفسارك إلى فريق الدعم وسنساعدك.</p>
           </div>
-          <button id="closeContactView" class="modal-close" type="button" aria-label="إغلاق">×</button>
+          <button id="closeContactView" class="modal-close" type="button" data-i18n-aria-label="closeLabel" aria-label="إغلاق">×</button>
         </div>
         <form id="contactForm" class="contact-form" novalidate>
           <div class="contact-fields">
